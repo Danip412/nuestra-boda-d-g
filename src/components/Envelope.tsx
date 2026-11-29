@@ -26,7 +26,7 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
         </div>
         <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
           {[[0, 0], [100, 0], [0, 100], [100, 100]].map(([x, y]) => (
-            <line key={`${x}${y}`} x1={x} y1={y} x2="50" y2="56" stroke="#c99a6a" strokeOpacity="0.55" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
+            <line key={`${x}${y}`} x1={x} y1={y} x2="50" y2="56" stroke="#B9A17B" strokeOpacity="0.55" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
           ))}
         </svg>
         <div className="flap-top-wrap">
@@ -38,7 +38,7 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
           </button>
         </div>
         {!opening && (
-          <p className="absolute bottom-[8%] left-0 right-0 z-10 text-center text-sm italic tracking-widest text-[#e8c9a8]/80">
+          <p className="absolute bottom-[8%] left-0 right-0 z-10 text-center text-sm italic tracking-widest text-[#D7D6D2]/80">
             Toca el sello para abrir
           </p>
         )}

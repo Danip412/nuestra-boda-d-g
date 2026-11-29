@@ -15,7 +15,7 @@ export function Countdown({ target }: { target: string }) {
     [Math.floor(diff / 1000) % 60, "Segundos"],
   ] as const;
   return (
-    <div className="flex items-start justify-center gap-2 text-primary">
+    <div className="flex items-start justify-center gap-2 text-gold">
       {parts.map(([v, l], i) => (
         <div key={l} className="flex items-start gap-2">
           <div className="w-14 text-center">
