@@ -1,23 +1,138 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Envelope } from "@/components/Envelope";
+import { Reveal } from "@/components/Reveal";
+import { Countdown } from "@/components/Countdown";
+import { Rsvp } from "@/components/Rsvp";
+import { wedding } from "@/lib/wedding";
+import arch from "@/assets/arch-swans.jpg";
+import venue from "@/assets/venue.jpg";
+import roses from "@/assets/roses.png";
+import dresscode from "@/assets/dresscode.png";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Daniel & Gabriela · Nuestra Boda" },
+      { name: "description", content: "Acompáñanos a celebrar nuestra boda." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function Ornament() {
+  return <div className="mx-auto my-2 h-px w-24 bg-linear-to-r from-transparent via-gold to-transparent" />;
+}
+
+function Title({ children }: { children: string }) {
+  return <h2 className="font-script text-5xl text-primary">{children}</h2>;
+}
+
 function Index() {
+  const [opened, setOpened] = useState(false);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-dvh bg-background">
+      {!opened && <Envelope onOpened={() => setOpened(true)} />}
+      <main className={`mx-auto max-w-[480px] overflow-hidden bg-background text-center ${opened ? "fade-in-slow" : "h-dvh"}`}>
+        <section className="relative h-dvh min-h-[640px]">
+          <img src={arch} alt="" width={768} height={1344} className="absolute inset-0 h-full w-full object-cover" />
+          <div className="relative flex h-full flex-col items-center pt-[22%] text-primary">
+            <p className="font-script text-3xl">Nuestra Boda</p>
+            <p className="mt-1 tracking-[0.3em]">{wedding.dateShort}</p>
+            <h1 className="mt-6 font-script text-7xl leading-[1.1]">
+              {wedding.groom}
+              <span className="block text-4xl">&amp;</span>
+              {wedding.bride}
+            </h1>
+            <p className="mt-4 italic tracking-wide">¡Nos casamos!</p>
+          </div>
+        </section>
+
+        <section className="relative px-8 pb-16 pt-24">
+          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -left-6 -top-4 w-40" />
+          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -right-6 -top-4 w-40 -scale-x-100" />
+          <Reveal>
+            <p className="font-script text-4xl text-primary">{wedding.groom} & {wedding.bride}</p>
+            <p className="mt-1 italic text-muted-foreground">te invitan cordialmente</p>
+            <p className="mt-6 text-lg leading-relaxed text-foreground/80">
+              Con la bendición de Dios y el amor de nuestras familias, queremos compartir contigo el día en que uniremos nuestras vidas.
+            </p>
+            <p className="mt-4 text-lg font-medium text-primary">{wedding.dateLabel}</p>
+          </Reveal>
+        </section>
+
+        <section className="px-6 py-14">
+          <Reveal>
+            <Title>La celebración comienza en</Title>
+            <Ornament />
+            <div className="mt-6"><Countdown target={wedding.dateISO} /></div>
+          </Reveal>
+        </section>
+
+        <section className="px-8 py-14">
+          <Reveal>
+            <Title>Itinerario</Title>
+            <Ornament />
+            <ol className="relative mx-auto mt-8 w-full max-w-xs">
+              <div className="absolute bottom-3 left-1/2 top-3 w-px -translate-x-1/2 bg-primary/30" />
+              {wedding.schedule.map((s) => (
+                <li key={s.time} className="relative grid grid-cols-[1fr_24px_1fr] items-center gap-4 py-4">
+                  <span className="text-right text-xl text-primary">{s.time}</span>
+                  <span className="mx-auto h-3 w-3 rounded-full bg-primary ring-4 ring-background" />
+                  <span className="text-left text-foreground/80">{s.label}</span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </section>
+
+        <section className="px-6 py-14">
+          <Reveal>
+            <Title>Ubicación</Title>
+            <Ornament />
+            <p className="mt-4 text-2xl text-primary">{wedding.venue}</p>
+            <p className="mt-1 text-muted-foreground">{wedding.dateLabel}</p>
+            <p className="text-muted-foreground">{wedding.address}</p>
+            <img src={venue} alt={wedding.venue} loading="lazy" width={1024} height={640} className="mt-6 w-full mix-blend-multiply" />
+            <div className="mt-4 overflow-hidden rounded-xl border border-primary/15 shadow-sm">
+              <iframe title="Mapa" className="h-56 w-full" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(wedding.mapsQuery)}&output=embed`} />
+            </div>
+            <a href="https://www.google.com/maps/place/Centro+Cristiano+SION/@7.7619255,-72.2079648,19z" target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full border border-primary px-6 py-2 text-primary">
+              Cómo llegar
+            </a>
+          </Reveal>
+        </section>
+
+        <section className="relative px-6 py-14">
+          <Reveal>
+            <Title>Código de vestimenta</Title>
+            <Ornament />
+            <p className="mt-4 text-lg leading-relaxed text-foreground/80">
+              Formal. Te pedimos vestir de negro, vino o tonos oscuros para la celebración.
+            </p>
+            <img src={dresscode} alt="Invitados con vestimenta formal" loading="lazy" width={1024} height={640} className="mt-6 w-full" />
+          </Reveal>
+        </section>
+
+        <section className="px-8 py-14">
+          <Reveal>
+            <Title>Confirma tu asistencia</Title>
+            <Ornament />
+            <p className="mb-8 mt-4 text-lg text-foreground/80">Para preparar todo con cariño, por favor confírmanos tu asistencia.</p>
+            <Rsvp />
+          </Reveal>
+        </section>
+
+        <section className="relative px-8 pb-40 pt-16">
+          <Reveal>
+            <Title>¡Te esperamos!</Title>
+            <p className="mt-3 text-2xl text-primary">{wedding.groom} & {wedding.bride}</p>
+          </Reveal>
+          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -bottom-4 -left-6 w-44 -scale-y-100" />
+          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -bottom-4 -right-6 w-44 -scale-100" />
+        </section>
+      </main>
     </div>
   );
 }

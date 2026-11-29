@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Wedding content (names, date, venue, schedule, WhatsApp number) lives only in src/lib/wedding.ts — one place to edit.
+- Envelope relief is CSS: embossed damask SVG data-URI tiles in src/styles.css (.envelope); keep it CSS, no images, so it stays crisp.
+- Mobile-only layout capped at max-w-[480px].
