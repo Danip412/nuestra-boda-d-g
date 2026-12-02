@@ -309,12 +309,24 @@ html, body { font-family: var(--font-serif); }
 
 /* Photo envelope: image 1 (blue roses) → image 2 (gold) lit radially from the seal */
 .pe-reveal { mask-image: radial-gradient(circle, #000 55%, transparent 70%); mask-repeat: no-repeat; mask-position: 50% 50%; mask-size: 0% 0%; }
-.is-opening .pe-reveal { animation: pe-grow 1.6s cubic-bezier(.4,0,.2,1) forwards; }
+.is-opening .pe-reveal { animation: pe-grow 4.5s cubic-bezier(.4,0,.2,1) forwards; }
 @keyframes pe-grow { from { mask-size: 0% 0%; } to { mask-size: 320% 320%; } }
+.pe-golden-light {
+  mask-image: radial-gradient(circle, transparent 30%, #000 48%, #000 55%, transparent 70%);
+  mask-repeat: no-repeat;
+  mask-position: 50% 50%;
+  mask-size: 0% 0%;
+  mix-blend-mode: screen;
+  filter: brightness(1.8) saturate(1.25) drop-shadow(0 0 7px var(--env-light));
+  opacity: 0;
+}
+.is-opening .pe-golden-light { animation: pe-grow 4.5s cubic-bezier(.4,0,.2,1) forwards, pe-illuminate 4.8s ease-in-out forwards; }
+@keyframes pe-illuminate { 0% { opacity: 0; } 15%, 65% { opacity: .7; } 100% { opacity: 0; } }
 .pe-seal { cursor: pointer; animation: pe-pulse 2.4s ease-in-out infinite; }
-.pe-seal:focus-visible { outline: 2px solid #F3D59C; outline-offset: 4px; }
+.pe-seal:hover, .pe-seal:disabled { background: transparent; opacity: 1; }
+.pe-seal:focus-visible { outline: 2px solid var(--env-light); outline-offset: 4px; }
 .is-opening .pe-seal { animation: none; }
-@keyframes pe-pulse { 0%,100% { box-shadow: 0 0 0 0 rgb(243 213 156 / 0); } 50% { box-shadow: 0 0 22px 6px rgb(243 213 156 / 0.45); } }
+@keyframes pe-pulse { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 22px 6px color-mix(in oklch, var(--env-light) 45%, transparent); } }
 .pe-frame {
   position: absolute;
   left: 50%;
@@ -322,10 +334,10 @@ html, body { font-family: var(--font-serif); }
   translate: -50% -50%;
   width: max(100vw, calc(100dvh * 704 / 1520));
   aspect-ratio: 704 / 1520;
-  transition: transform 1s ease 1.9s, opacity .9s ease 2.1s;
+  transition: transform 1s ease 5s, opacity .9s ease 5.2s;
 }
 @media (min-width: 481px) { .pe-frame { width: min(100vw, 480px); } }
 .is-opening .pe-frame { transform: scale(1.06); opacity: 0; }
-.pe-flash { background: #F5F4F0; opacity: 0; transition: opacity .9s ease 2.2s; }
+.pe-flash { background: var(--background); opacity: 0; transition: opacity .9s ease 5.3s; }
 .is-opening .pe-flash { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .is-opening .pe-reveal { animation: none; mask-size: 320% 320%; } .pe-frame, .pe-flash { transition: none; } .pe-seal { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .is-opening .pe-reveal { animation: none; mask-size: 320% 320%; } .is-opening .pe-golden-light { animation: none; opacity: 0; } .pe-frame, .pe-flash { transition: none; } .pe-seal { animation: none; } }
