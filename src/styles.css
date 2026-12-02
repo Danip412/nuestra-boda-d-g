@@ -308,7 +308,6 @@ html, body { font-family: var(--font-serif); }
 }
 
 /* Photo envelope: image 1 (gold) → image 2 (blue) revealed radially from the seal */
-.pe-frame img { transform: scale(1.07); }
 .pe-reveal { mask-image: radial-gradient(circle, #000 55%, transparent 70%); mask-repeat: no-repeat; mask-position: 50% 49.5%; mask-size: 0% 0%; }
 .is-opening .pe-reveal { animation: pe-grow 1.6s cubic-bezier(.4,0,.2,1) forwards; }
 @keyframes pe-grow { from { mask-size: 0% 0%; } to { mask-size: 320% 320%; } }

@@ -15,18 +15,18 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
   };
 
   return (
-    <div className={`photo-envelope fixed inset-0 z-50 overflow-hidden bg-[#13253B] ${opening ? "is-opening" : ""}`}>
-      <div className="relative mx-auto flex h-full w-full max-w-[480px] items-center justify-center">
-        <div className="pe-frame relative h-full w-full overflow-hidden">
-          <img src={goldImg.url} alt="Sobre de invitación con flores doradas y sello D&G" className="absolute inset-0 h-full w-full object-cover" />
-          <img src={blueImg.url} alt="" aria-hidden="true" className="pe-reveal absolute inset-0 h-full w-full object-cover" />
+    <div className={`photo-envelope fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-primary ${opening ? "is-opening" : ""}`}>
+      <div className="relative flex h-full w-full max-w-[480px] items-center justify-center">
+        <div className="pe-frame relative aspect-[848/1264] w-[min(100%,480px,calc(100dvh*848/1264))] overflow-hidden">
+          <img src={goldImg.url} alt="Sobre de invitación con flores doradas y sello D&G" className="absolute inset-0 h-full w-full object-contain" />
+          <img src={blueImg.url} alt="" aria-hidden="true" className="pe-reveal absolute inset-0 h-full w-full object-contain" />
           <button
             type="button"
             aria-label="Abrir invitación"
             aria-busy={opening}
             disabled={opening}
             onClick={open}
-            className="pe-seal absolute left-1/2 top-[49.5%] aspect-square w-[min(32%,150px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="pe-seal absolute left-1/2 top-[49.5%] aspect-square w-[32%] -translate-x-1/2 -translate-y-1/2 rounded-full"
           />
         </div>
         <div className="pe-flash pointer-events-none absolute inset-0" />
