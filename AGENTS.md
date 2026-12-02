@@ -31,6 +31,6 @@ use the editor.
 
 ## Project rules
 - Wedding content (names, date, venue, schedule, WhatsApp number) lives only in src/lib/wedding.ts — one place to edit.
-- Envelope relief is CSS: embossed damask SVG data-URI tiles in src/styles.css (.envelope); keep it CSS, no images, so it stays crisp.
+- Envelope uses two user-supplied photos (src/assets/envelope_gold/blue .asset.json); the blue one is revealed with a radial mask-size animation from the seal — user chose exact photos over CSS relief.
 - Mobile-only layout capped at max-w-[480px].
 - Sculpted botanical envelope ornaments use CSS SVG masks and token-based relief shadows; animate the same masks for the light sweep to keep dark and illuminated petals aligned.
