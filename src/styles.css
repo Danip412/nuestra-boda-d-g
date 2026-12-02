@@ -307,8 +307,8 @@ html, body { font-family: var(--font-serif); }
   .is-opening .env-flash { opacity: 1; }
 }
 
-/* Photo envelope: image 1 (gold) → image 2 (blue) revealed radially from the seal */
-.pe-reveal { mask-image: radial-gradient(circle, #000 55%, transparent 70%); mask-repeat: no-repeat; mask-position: 50% 49.5%; mask-size: 0% 0%; }
+/* Photo envelope: image 1 (blue roses) → image 2 (gold) lit radially from the seal */
+.pe-reveal { mask-image: radial-gradient(circle, #000 55%, transparent 70%); mask-repeat: no-repeat; mask-position: 50% 50%; mask-size: 0% 0%; }
 .is-opening .pe-reveal { animation: pe-grow 1.6s cubic-bezier(.4,0,.2,1) forwards; }
 @keyframes pe-grow { from { mask-size: 0% 0%; } to { mask-size: 320% 320%; } }
 .pe-seal { cursor: pointer; animation: pe-pulse 2.4s ease-in-out infinite; }
@@ -320,8 +320,8 @@ html, body { font-family: var(--font-serif); }
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  width: max(100vw, calc(100dvh * 848 / 1264));
-  aspect-ratio: 848 / 1264;
+  width: max(100vw, calc(100dvh * 704 / 1520));
+  aspect-ratio: 704 / 1520;
   transition: transform 1s ease 1.9s, opacity .9s ease 2.1s;
 }
 @media (min-width: 481px) { .pe-frame { width: min(100vw, 480px); } }
