@@ -15,6 +15,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Daniel & Gabriela · Nuestra Boda" },
       { name: "description", content: "Acompáñanos a celebrar nuestra boda." },
+      { property: "og:title", content: `${wedding.groom} & ${wedding.bride} · Nuestra Boda` },
+      { property: "og:description", content: "Acompáñanos a celebrar nuestra boda." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

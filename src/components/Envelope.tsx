@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { wedding } from "@/lib/wedding";
 
 export function Envelope({ onOpened }: { onOpened: () => void }) {
   const [opening, setOpening] = useState(false);
+  const timer = useRef<number | null>(null);
+  useEffect(() => () => { if (timer.current !== null) clearTimeout(timer.current); }, []);
 
   const open = () => {
     if (opening) return;
     setOpening(true);
-    window.setTimeout(onOpened, 3000);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 4200);
   };
 
   return (
@@ -26,22 +30,17 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
         </div>
         <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
           {[[0, 0], [100, 0], [0, 100], [100, 100]].map(([x, y]) => (
-            <line key={`${x}${y}`} x1={x} y1={y} x2="50" y2="56" stroke="#B9A17B" strokeOpacity="0.55" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
+            <line className="env-seam" key={`${x}${y}`} x1={x} y1={y} x2="50" y2="56" strokeOpacity="0.55" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
           ))}
         </svg>
         <div className="flap-top-wrap">
           <div className="flap-top" />
         </div>
         <div className="absolute left-1/2 top-[56%] z-10 -translate-x-1/2 -translate-y-1/2">
-          <button type="button" aria-label="Abrir invitación" onClick={open} className={`wax-seal ${opening ? "" : "seal-pulse"}`}>
-            <span>{wedding.initials}</span>
-          </button>
+          <Button type="button" variant="ghost" aria-label="Abrir invitación" aria-busy={opening} disabled={opening} onClick={open} className={`wax-seal envelope-seal ${opening ? "" : "seal-pulse"}`}>
+            <span>{wedding.initials.split("&")[0]}<small>&amp;</small>{wedding.initials.split("&")[1]}</span>
+          </Button>
         </div>
-        {!opening && (
-          <p className="absolute bottom-[8%] left-0 right-0 z-10 text-center text-sm italic tracking-widest text-[#D7D6D2]/80">
-            Toca el sello para abrir
-          </p>
-        )}
         <div className="env-flash" />
       </div>
     </div>
