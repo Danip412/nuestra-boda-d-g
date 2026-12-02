@@ -347,7 +347,7 @@ html, body { font-family: var(--font-serif); }
 @media (min-width: 481px) { .pe-frame { width: min(100vw, 480px); } }
 .pe-interior { opacity: 0; }
 .pe-interior-paper { background: radial-gradient(ellipse at 50% 48%, var(--pe-light-core), var(--env-light) 55%, var(--gold)); }
-.pe-interior-seal { mask-image: radial-gradient(ellipse 17% 12% at 50% 50%, #000 85%, transparent 100%); }
+.pe-interior-seal { clip-path: ellipse(20% 15% at 50% 50%); mask-image: radial-gradient(ellipse 20% 15% at 50% 50%, #000 88%, transparent 100%); }
 .pe-interior-seal img { transform: translateY(22%); }
 .pe-interior-paper, .pe-flap-photo { clip-path: var(--pe-flap-shape); }
 .pe-interior-seal, .pe-flap-seal { clip-path: var(--pe-seal-shape); }
@@ -363,14 +363,13 @@ html, body { font-family: var(--font-serif); }
 .pe-aperture-glow {
   opacity: 0;
   background: radial-gradient(ellipse at 50% 46%, var(--pe-light-core) 0%, color-mix(in oklch, var(--env-light) 85%, transparent) 9%, color-mix(in oklch, var(--env-light) 30%, transparent) 24%, transparent 52%);
-  mix-blend-mode: screen;
 }
 .pe-aperture-glow::after {
   content: "";
   position: absolute;
-  left: 43%;
+  left: 38%;
   top: 38%;
-  width: 14%;
+  width: 24%;
   height: 25%;
   background: linear-gradient(transparent, var(--pe-light-core) 35%, var(--env-light) 70%, transparent);
   filter: blur(14px);
@@ -378,7 +377,7 @@ html, body { font-family: var(--font-serif); }
 .is-opening .pe-aperture-glow { animation: pe-aperture-light 3.2s ease-out 4.5s forwards; }
 @keyframes pe-aperture-light {
   0% { opacity: 0; }
-  25% { opacity: .55; }
+  25% { opacity: 1; }
   65%, 100% { opacity: 1; }
 }
 @keyframes pe-interior-show { to { opacity: 1; } }
