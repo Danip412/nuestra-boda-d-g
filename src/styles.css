@@ -347,7 +347,8 @@ html, body { font-family: var(--font-serif); }
 @media (min-width: 481px) { .pe-frame { width: min(100vw, 480px); } }
 .pe-interior { opacity: 0; }
 .pe-interior-paper { background: radial-gradient(ellipse at 50% 48%, var(--pe-light-core), var(--env-light) 55%, var(--gold)); }
-.pe-interior-seal { background: var(--primary); filter: blur(3px); }
+.pe-interior-seal { mask-image: radial-gradient(ellipse 17% 12% at 50% 50%, #000 85%, transparent 100%); }
+.pe-interior-seal img { transform: translateY(22%); }
 .pe-interior-paper, .pe-flap-photo { clip-path: var(--pe-flap-shape); }
 .pe-interior-seal, .pe-flap-seal { clip-path: var(--pe-seal-shape); }
 .pe-top-flap { opacity: 0; transform-origin: 50% 0%; backface-visibility: hidden; }
