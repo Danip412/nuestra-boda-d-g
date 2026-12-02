@@ -17,9 +17,9 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
   return (
     <div className={`photo-envelope fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-primary ${opening ? "is-opening" : ""}`}>
       <div className="relative flex h-full w-full max-w-[480px] items-center justify-center">
-        <div className="pe-frame relative aspect-[848/1264] w-[min(100%,480px,calc(100dvh*848/1264))] overflow-hidden">
-          <img src={goldImg.url} alt="Sobre de invitación con flores doradas y sello D&G" className="absolute inset-0 h-full w-full object-contain" />
-          <img src={blueImg.url} alt="" aria-hidden="true" className="pe-reveal absolute inset-0 h-full w-full object-contain" />
+        <div className="pe-frame overflow-hidden">
+          <img src={goldImg.url} alt="Sobre de invitación con flores doradas y sello D&G" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={blueImg.url} alt="" aria-hidden="true" className="pe-reveal absolute inset-0 h-full w-full object-cover" />
           <button
             type="button"
             aria-label="Abrir invitación"
