@@ -5,23 +5,39 @@ import { Button } from "@/components/ui/button";
 
 export function Envelope({ onOpened }: { onOpened: () => void }) {
   const [opening, setOpening] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const timer = useRef<number | null>(null);
-  useEffect(() => () => { if (timer.current !== null) clearTimeout(timer.current); }, []);
+  const dismissTimer = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    if (dismissTimer.current !== null) clearTimeout(dismissTimer.current);
+  }, []);
 
   const open = () => {
     if (opening) return;
     setOpening(true);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 6400);
+    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 9300);
+    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 10800);
   };
+
+  if (dismissed) return null;
 
   return (
     <div className={`photo-envelope fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-primary ${opening ? "is-opening" : ""}`}>
       <div className="relative flex h-full w-full max-w-[480px] items-center justify-center">
-        <div className="pe-frame overflow-hidden">
+        <div className="pe-frame">
           <img src={blueImg.url} alt="Sobre de invitación con rosas azules en bajorrelieve y sello D&G" className="absolute inset-0 h-full w-full object-cover" />
           <img src={goldImg.url} alt="" aria-hidden="true" className="pe-reveal absolute inset-0 h-full w-full object-cover" />
           <img src={goldImg.url} alt="" aria-hidden="true" className="pe-golden-light pointer-events-none absolute inset-0 h-full w-full object-cover" />
+          <div className="pe-interior pointer-events-none absolute inset-0" aria-hidden="true">
+            <div className="pe-interior-paper absolute inset-0" />
+            <div className="pe-interior-seal absolute inset-0" />
+          </div>
+          <div className="pe-top-flap pointer-events-none absolute inset-0" aria-hidden="true">
+            <img src={goldImg.url} alt="" className="pe-flap-photo absolute inset-0 h-full w-full object-cover" />
+            <img src={goldImg.url} alt="" className="pe-flap-seal absolute inset-0 h-full w-full object-cover" />
+          </div>
           <Button
             variant="ghost"
             type="button"
@@ -32,8 +48,8 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
             className="pe-seal absolute left-1/2 top-[50%] h-auto aspect-square w-[33%] -translate-x-1/2 -translate-y-1/2 rounded-full p-0"
           />
         </div>
-        <div className="pe-flash pointer-events-none absolute inset-0" />
       </div>
+      <div className="pe-flash pointer-events-none absolute inset-0" aria-hidden="true" />
     </div>
   );
 }

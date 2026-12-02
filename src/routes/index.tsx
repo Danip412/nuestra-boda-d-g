@@ -37,7 +37,7 @@ function Index() {
 
   return (
     <div className="min-h-dvh bg-background">
-      {!opened && <Envelope onOpened={() => setOpened(true)} />}
+      <Envelope onOpened={() => setOpened(true)} />
       <main className={`mx-auto max-w-[480px] overflow-hidden bg-background text-center ${opened ? "fade-in-slow" : "h-dvh"}`}>
         <section className="relative h-dvh min-h-[640px]">
           <img src={arch} alt="" width={768} height={1344} className="absolute inset-0 h-full w-full object-cover" />

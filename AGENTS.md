@@ -32,6 +32,7 @@ use the editor.
 ## Project rules
 - Wedding content (names, date, venue, schedule, WhatsApp number) lives only in src/lib/wedding.ts — one place to edit.
 - Envelope uses two user-supplied photos: reveal the gold photo over the blue with a radial mask from the seal, and synchronize a screened copy of the gold photo for illumination so the light follows the photographed flowers.
+- Animate the upper flap and seal using clipped copies of the gold photo after illumination; keep the envelope mounted through the full-screen gold fade so the existing cover appears without an abrupt cut.
 - Mobile-only layout capped at max-w-[480px].
 - The photo envelope must cover the whole mobile viewport: .pe-frame is sized to max(100vw, 100dvh * 704/1520), centered with left/top 50% + translate, images object-cover; the 480px cap applies only above 481px so the seal's percentage position keeps mapping to the photo.
 - Sculpted botanical envelope ornaments use CSS SVG masks and token-based relief shadows; animate the same masks for the light sweep to keep dark and illuminated petals aligned.
