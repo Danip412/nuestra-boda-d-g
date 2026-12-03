@@ -367,8 +367,8 @@ html, body { font-family: var(--font-serif); }
   70% { opacity: 1; transform: translateY(-28.4%); }
   100% { opacity: 0; transform: translateY(-28.4%); }
 }
-.pe-center-cover { opacity: 0; mask-image: radial-gradient(ellipse 34% 20% at 50% 48%, #000 35%, transparent 100%); }
-.is-opening .pe-center-cover { animation: pe-interior-show 1s ease-out 4.4s forwards; }
+.pe-center-cover { opacity: 0; mask-image: radial-gradient(ellipse 30% 18% at 50% 49.5%, #000 72%, transparent 100%); }
+.is-opening .pe-center-cover { animation: pe-interior-show .45s ease-out 4.5s forwards; }
 .pe-aperture-glow {
   opacity: 0;
   background-image: radial-gradient(circle, var(--pe-flash-white) 0%, var(--pe-light-core) 10%, color-mix(in oklch, var(--pe-flash-gold) 85%, transparent) 30%, color-mix(in oklch, var(--pe-flash-amber) 40%, transparent) 50%, transparent 70%);
