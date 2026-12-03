@@ -310,11 +310,16 @@ html, body { font-family: var(--font-serif); }
 /* Photo envelope: image 1 (blue roses) → image 2 (gold) lit radially from the seal */
 .photo-envelope {
   --env-light: oklch(0.887 0.08 85);
-  --pe-light-core: oklch(0.98 0.035 88);
-  --pe-flap-shape: polygon(8% 0%, 92% 0%, 50% 50%);
+  --pe-light-core: oklch(0.99 0.045 92);
+  --pe-flash-white: oklch(1 0 0);
+  --pe-flash-gold: oklch(0.86 0.12 82);
+  --pe-flash-amber: oklch(0.7 0.15 68);
+  --pe-flap-shape: polygon(0% 0%, 100% 0%, 58.5% 41.5%, 41.5% 41.5%);
+  --pe-card-shape: polygon(29% 38.5%, 71% 38.5%, 71% 61.5%, 29% 61.5%);
+  --pe-opening-shape: polygon(0% 0%, 100% 0%, 61.5% 38.5%, 71% 38.5%, 71% 61.5%, 29% 61.5%, 29% 38.5%, 38.5% 38.5%);
   --pe-seal-shape: ellipse(17% 12% at 50% 50%);
 }
-.is-opening.photo-envelope { animation: pe-depart 1.2s ease-in-out 7.7s forwards; }
+.is-opening.photo-envelope { animation: pe-depart 1.4s ease-in-out 8s forwards; }
 @keyframes pe-depart { to { opacity: 0; visibility: hidden; } }
 .pe-reveal { mask-image: radial-gradient(circle, #000 55%, transparent 70%); mask-repeat: no-repeat; mask-position: 50% 50%; mask-size: 0% 0%; }
 .is-opening .pe-reveal { animation: pe-grow 4.5s linear forwards; }
@@ -346,11 +351,16 @@ html, body { font-family: var(--font-serif); }
 }
 @media (min-width: 481px) { .pe-frame { width: min(100vw, 480px); } }
 .pe-interior { opacity: 0; }
-.pe-interior-paper { background: radial-gradient(ellipse at 50% 48%, var(--pe-light-core), var(--env-light) 55%, var(--gold)); }
-.pe-interior-seal { clip-path: ellipse(20% 15% at 50% 50%); mask-image: radial-gradient(ellipse 20% 15% at 50% 50%, #000 88%, transparent 100%); }
-.pe-interior-seal img { transform: translateY(22%); }
+.pe-interior-paper {
+  background: linear-gradient(180deg, var(--pe-flash-amber), var(--pe-flash-gold) 48%, var(--pe-light-core));
+}
+.pe-interior-card {
+  clip-path: var(--pe-card-shape);
+  background: linear-gradient(135deg, var(--pe-light-core), var(--pe-flash-gold) 52%, var(--gold));
+  filter: drop-shadow(0 0 14px color-mix(in oklch, var(--pe-flash-gold) 75%, transparent));
+}
 .pe-interior-paper, .pe-flap-photo { clip-path: var(--pe-flap-shape); }
-.pe-interior-seal, .pe-flap-seal { clip-path: var(--pe-seal-shape); }
+.pe-flap-seal { clip-path: var(--pe-seal-shape); }
 .pe-top-flap { opacity: 0; transform-origin: 50% 0%; backface-visibility: hidden; }
 .is-opening .pe-interior { animation: pe-interior-show .01s linear 4.5s forwards; }
 .is-opening .pe-top-flap { animation: pe-flap-lift 3s cubic-bezier(.35,0,.2,1) 4.5s forwards; }
@@ -362,42 +372,36 @@ html, body { font-family: var(--font-serif); }
 }
 .pe-aperture-glow {
   opacity: 0;
-  background: radial-gradient(ellipse at 50% 46%, var(--pe-light-core) 0%, color-mix(in oklch, var(--env-light) 85%, transparent) 9%, color-mix(in oklch, var(--env-light) 30%, transparent) 24%, transparent 52%);
-}
-.pe-aperture-glow::after {
-  content: "";
-  position: absolute;
-  left: 38%;
-  top: 38%;
-  width: 24%;
-  height: 25%;
-  background: linear-gradient(transparent, var(--pe-light-core) 35%, var(--env-light) 70%, transparent);
-  filter: blur(14px);
+  clip-path: var(--pe-opening-shape);
+  background: radial-gradient(circle at 50% 43%, var(--pe-flash-white) 0%, var(--pe-light-core) 12%, var(--env-light) 32%, var(--pe-flash-gold) 58%, var(--pe-flash-amber) 100%);
+  mix-blend-mode: screen;
+  filter: brightness(1.2) saturate(1.2);
 }
 .is-opening .pe-aperture-glow { animation: pe-aperture-light 3.2s ease-out 4.5s forwards; }
 @keyframes pe-aperture-light {
   0% { opacity: 0; }
-  25% { opacity: 1; }
+  25% { opacity: .55; }
   65%, 100% { opacity: 1; }
 }
 @keyframes pe-interior-show { to { opacity: 1; } }
 @keyframes pe-flap-lift {
   0% { opacity: 1; transform: rotateX(0deg); }
-  100% { opacity: 1; transform: rotateX(165deg); }
+  100% { opacity: 1; transform: rotateX(178deg); }
 }
 .pe-flash {
-  background: radial-gradient(ellipse at 50% 32%, var(--pe-light-core), var(--env-light) 55%, var(--gold));
+  background: radial-gradient(circle at 50% 43%, var(--pe-flash-white) 0%, var(--pe-light-core) 10%, var(--env-light) 26%, var(--pe-flash-gold) 52%, var(--pe-flash-amber) 82%, var(--gold) 100%);
   opacity: 0;
-  transform: scale(.05);
-  transform-origin: 50% 46%;
-  border-radius: 50%;
-  filter: blur(18px);
+  transform: scale(.04);
+  transform-origin: 50% 43%;
+  border-radius: 32%;
+  filter: blur(24px) brightness(1.4) saturate(1.3);
 }
-.is-opening .pe-flash { animation: pe-gold-burst 1s ease-in-out 6.7s forwards; }
+.is-opening .pe-flash { animation: pe-gold-burst 1.5s cubic-bezier(.2,.7,.2,1) 7.3s forwards; }
 @keyframes pe-gold-burst {
-  0% { opacity: 0; transform: scale(.05); }
-  45% { opacity: .9; }
-  100% { opacity: 1; transform: scale(1.5); border-radius: 0; filter: blur(0); }
+  0% { opacity: 0; transform: scale(.04); filter: blur(24px) brightness(1.35) saturate(1.25); }
+  35% { opacity: 1; filter: blur(12px) brightness(1.65) saturate(1.4); }
+  75% { opacity: 1; border-radius: 0; filter: blur(3px) brightness(1.5) saturate(1.35); }
+  100% { opacity: 1; transform: scale(1.02); border-radius: 0; filter: blur(0) brightness(1.2) saturate(1.25); }
 }
 @media (prefers-reduced-motion: reduce) {
   .is-opening.photo-envelope { animation: none; }

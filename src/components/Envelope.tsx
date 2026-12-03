@@ -17,8 +17,8 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
     if (opening) return;
     setOpening(true);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 7700);
-    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 9000);
+    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 8000);
+    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 10000);
   };
 
   if (dismissed) return null;
@@ -32,9 +32,7 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
           <img src={goldImg.url} alt="" aria-hidden="true" className="pe-golden-light pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <div className="pe-interior pointer-events-none absolute inset-0" aria-hidden="true">
             <div className="pe-interior-paper absolute inset-0" />
-            <div className="pe-interior-seal absolute inset-0">
-              <img src={goldImg.url} alt="" className="absolute inset-0 h-full w-full object-cover" />
-            </div>
+            <div className="pe-interior-card absolute inset-0" />
           </div>
           <div className="pe-top-flap pointer-events-none absolute inset-0" aria-hidden="true">
             <img src={goldImg.url} alt="" className="pe-flap-photo absolute inset-0 h-full w-full object-cover" />
