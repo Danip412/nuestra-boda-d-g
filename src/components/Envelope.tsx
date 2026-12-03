@@ -33,7 +33,6 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
           <img src={goldImg.url} alt="" aria-hidden="true" className="pe-golden-light pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <div className="pe-interior pointer-events-none absolute inset-0" aria-hidden="true">
             <div className="pe-interior-paper absolute inset-0" />
-            <div className="pe-interior-card absolute inset-0" />
           </div>
           <div className="pe-top-flap pointer-events-none absolute inset-0" aria-hidden="true">
             <img src={goldImg.url} alt="" className="pe-flap-photo absolute inset-0 h-full w-full object-cover" />
