@@ -354,9 +354,12 @@ html, body { font-family: var(--font-serif); }
 }
 .pe-interior-paper, .pe-flap-photo { clip-path: var(--pe-flap-shape); }
 .pe-flap-seal { mask-image: radial-gradient(ellipse 18.5% 11.5% at 50% 49.5%, #000 82%, transparent 100%); }
-.pe-top-flap { opacity: 0; transform-origin: 50% 0%; backface-visibility: hidden; }
+.pe-top-flap { opacity: 0; transform-origin: 50% 0%; backface-visibility: hidden; transform-style: preserve-3d; }
+.pe-top-flap::after { content: ""; position: absolute; inset: 0; clip-path: var(--pe-flap-shape); background: linear-gradient(0deg, oklch(0.2 0.04 255 / .55), transparent 70%); opacity: 0; }
+.is-opening .pe-top-flap::after { animation: pe-flap-shade 2.4s cubic-bezier(.45,0,.25,1) 4.5s forwards; }
+@keyframes pe-flap-shade { 0% { opacity: 0; } 60% { opacity: .9; } 100% { opacity: 1; } }
 .is-opening .pe-interior { animation: pe-interior-show .01s linear 4.5s forwards; }
-.is-opening .pe-top-flap { animation: pe-flap-lift 3s cubic-bezier(.35,0,.2,1) 4.5s forwards; }
+.is-opening .pe-top-flap { animation: pe-flap-lift 2.4s cubic-bezier(.45,0,.25,1) 4.5s forwards; }
 .pe-loose-seal { opacity: 0; }
 .is-opening .pe-loose-seal { animation: pe-seal-rise 1.4s cubic-bezier(.45,0,.2,1) 4.5s forwards; }
 @keyframes pe-seal-rise {
@@ -364,23 +367,26 @@ html, body { font-family: var(--font-serif); }
   70% { opacity: 1; transform: translateY(-28.4%); }
   100% { opacity: 0; transform: translateY(-28.4%); }
 }
-.pe-center-cover { opacity: 0; mask-image: radial-gradient(ellipse 26% 16% at 50% 50%, #000 60%, transparent 100%); }
-.is-opening .pe-center-cover { animation: pe-interior-show .35s ease-out 4.5s forwards; }
+.pe-center-cover { opacity: 0; mask-image: radial-gradient(ellipse 34% 20% at 50% 48%, #000 35%, transparent 100%); }
+.is-opening .pe-center-cover { animation: pe-interior-show 1s ease-out 4.4s forwards; }
 .pe-aperture-glow {
   opacity: 0;
-  background: radial-gradient(circle at 50% 43%, var(--pe-flash-white) 0%, var(--pe-light-core) 10%, var(--env-light) 26%, var(--pe-flash-gold) 46%, transparent 72%);
+  background-image: radial-gradient(circle, var(--pe-flash-white) 0%, var(--pe-light-core) 10%, color-mix(in oklch, var(--pe-flash-gold) 85%, transparent) 30%, color-mix(in oklch, var(--pe-flash-amber) 40%, transparent) 50%, transparent 70%);
+  background-repeat: no-repeat;
+  background-position: 50% 42%;
+  background-size: 0% 0%;
   mix-blend-mode: screen;
   filter: blur(14px) brightness(1.25) saturate(1.25);
 }
-.is-opening .pe-aperture-glow { animation: pe-aperture-light 3.2s ease-out 4.5s forwards; }
+.is-opening .pe-aperture-glow { animation: pe-aperture-light 2.8s cubic-bezier(.4,0,.2,1) 4.7s forwards; }
 @keyframes pe-aperture-light {
-  0% { opacity: 0; }
-  25% { opacity: .55; }
-  65%, 100% { opacity: 1; }
+  0% { opacity: 0; background-size: 0% 0%; }
+  20% { opacity: .8; background-size: 30% 14%; }
+  100% { opacity: 1; background-size: 110% 50%; }
 }
 @keyframes pe-interior-show { to { opacity: 1; } }
-.pe-opened-photo { opacity: 0; }
-.is-opening .pe-opened-photo { animation: pe-opened-reveal 1.2s cubic-bezier(.4,0,.2,1) 5.3s forwards; }
+.pe-opened-photo { opacity: 0; clip-path: var(--pe-flap-shape); }
+.is-opening .pe-opened-photo { animation: pe-interior-show .01s linear 4.5s forwards; }
 @keyframes pe-opened-reveal {
   0% { opacity: 0; }
   45% { opacity: .45; }
@@ -388,7 +394,8 @@ html, body { font-family: var(--font-serif); }
 }
 @keyframes pe-flap-lift {
   0% { opacity: 1; transform: rotateX(0deg); }
-  100% { opacity: 1; transform: rotateX(178deg); }
+  85% { opacity: 1; transform: rotateX(84deg); }
+  100% { opacity: 0; transform: rotateX(90deg); }
 }
 .pe-flash {
   background-image: radial-gradient(circle, var(--pe-flash-white) 0%, var(--pe-light-core) 8%, var(--env-light) 20%, var(--pe-flash-gold) 42%, var(--pe-flash-amber) 66%, var(--gold) 86%, transparent 100%);
