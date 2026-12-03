@@ -353,16 +353,19 @@ html, body { font-family: var(--font-serif); }
   background: linear-gradient(180deg, var(--pe-flash-amber), var(--pe-flash-gold) 48%, var(--pe-light-core));
 }
 .pe-interior-paper, .pe-flap-photo { clip-path: var(--pe-flap-shape); }
-.pe-flap-seal { clip-path: var(--pe-seal-shape); }
+.pe-flap-seal { mask-image: radial-gradient(ellipse 18.5% 11.5% at 50% 49.5%, #000 82%, transparent 100%); }
 .pe-top-flap { opacity: 0; transform-origin: 50% 0%; backface-visibility: hidden; }
 .is-opening .pe-interior { animation: pe-interior-show .01s linear 4.5s forwards; }
 .is-opening .pe-top-flap { animation: pe-flap-lift 3s cubic-bezier(.35,0,.2,1) 4.5s forwards; }
 .pe-loose-seal { opacity: 0; }
-.is-opening .pe-loose-seal { animation: pe-seal-away .8s ease-in-out 4.5s forwards; }
-@keyframes pe-seal-away {
+.is-opening .pe-loose-seal { animation: pe-seal-rise 1.4s cubic-bezier(.45,0,.2,1) 4.5s forwards; }
+@keyframes pe-seal-rise {
   0% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-35px); }
+  70% { opacity: 1; transform: translateY(-28.4%); }
+  100% { opacity: 0; transform: translateY(-28.4%); }
 }
+.pe-center-cover { opacity: 0; mask-image: radial-gradient(ellipse 26% 16% at 50% 50%, #000 60%, transparent 100%); }
+.is-opening .pe-center-cover { animation: pe-interior-show .35s ease-out 4.5s forwards; }
 .pe-aperture-glow {
   opacity: 0;
   background: radial-gradient(circle at 50% 43%, var(--pe-flash-white) 0%, var(--pe-light-core) 10%, var(--env-light) 26%, var(--pe-flash-gold) 46%, transparent 72%);
@@ -377,7 +380,7 @@ html, body { font-family: var(--font-serif); }
 }
 @keyframes pe-interior-show { to { opacity: 1; } }
 .pe-opened-photo { opacity: 0; }
-.is-opening .pe-opened-photo { animation: pe-opened-reveal 1.6s cubic-bezier(.4,0,.2,1) 4.7s forwards; }
+.is-opening .pe-opened-photo { animation: pe-opened-reveal 1.2s cubic-bezier(.4,0,.2,1) 5.3s forwards; }
 @keyframes pe-opened-reveal {
   0% { opacity: 0; }
   45% { opacity: .45; }
@@ -404,6 +407,6 @@ html, body { font-family: var(--font-serif); }
 @media (prefers-reduced-motion: reduce) {
   .is-opening.photo-envelope { animation: none; }
   .is-opening .pe-reveal { animation: none; mask-size: 320% 320%; }
-  .is-opening .pe-golden-light, .is-opening .pe-top-flap, .is-opening .pe-interior, .is-opening .pe-flash, .is-opening .pe-loose-seal, .is-opening .pe-aperture-glow, .is-opening .pe-opened-photo { animation: none; opacity: 0; }
+  .is-opening .pe-golden-light, .is-opening .pe-top-flap, .is-opening .pe-interior, .is-opening .pe-flash, .is-opening .pe-loose-seal, .is-opening .pe-center-cover, .is-opening .pe-aperture-glow, .is-opening .pe-opened-photo { animation: none; opacity: 0; }
   .pe-seal { animation: none; }
 }
