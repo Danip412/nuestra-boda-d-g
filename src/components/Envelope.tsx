@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import blueImg from "@/assets/envelope_blue_v2.png.asset.json";
 import goldImg from "@/assets/envelope_gold_v2.png.asset.json";
+import openedImg from "@/assets/envelope_open_v2.png.asset.json";
 import { Button } from "@/components/ui/button";
 
 export function Envelope({ onOpened }: { onOpened: () => void }) {
@@ -39,6 +40,7 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
           </div>
           <img src={goldImg.url} alt="" aria-hidden="true" className="pe-loose-seal pe-flap-seal pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <div className="pe-aperture-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+          <img src={openedImg.url} alt="" aria-hidden="true" className="pe-opened-photo pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <Button
             variant="ghost"
             type="button"

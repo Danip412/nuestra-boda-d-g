@@ -384,6 +384,13 @@ html, body { font-family: var(--font-serif); }
   65%, 100% { opacity: 1; }
 }
 @keyframes pe-interior-show { to { opacity: 1; } }
+.pe-opened-photo { opacity: 0; }
+.is-opening .pe-opened-photo { animation: pe-opened-reveal 1.6s cubic-bezier(.4,0,.2,1) 4.7s forwards; }
+@keyframes pe-opened-reveal {
+  0% { opacity: 0; }
+  45% { opacity: .45; }
+  100% { opacity: 1; }
+}
 @keyframes pe-flap-lift {
   0% { opacity: 1; transform: rotateX(0deg); }
   100% { opacity: 1; transform: rotateX(178deg); }
@@ -406,6 +413,6 @@ html, body { font-family: var(--font-serif); }
 @media (prefers-reduced-motion: reduce) {
   .is-opening.photo-envelope { animation: none; }
   .is-opening .pe-reveal { animation: none; mask-size: 320% 320%; }
-  .is-opening .pe-golden-light, .is-opening .pe-top-flap, .is-opening .pe-interior, .is-opening .pe-flash, .is-opening .pe-loose-seal, .is-opening .pe-aperture-glow { animation: none; opacity: 0; }
+  .is-opening .pe-golden-light, .is-opening .pe-top-flap, .is-opening .pe-interior, .is-opening .pe-flash, .is-opening .pe-loose-seal, .is-opening .pe-aperture-glow, .is-opening .pe-opened-photo { animation: none; opacity: 0; }
   .pe-seal { animation: none; }
 }
