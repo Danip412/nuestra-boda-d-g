@@ -160,10 +160,12 @@ function Index() {
           </Reveal>
         </section>
 
-        <section className="px-6 pb-24 pt-2">
+        <section className="relative px-6 pb-52 pt-2">
           <Reveal>
             <PhotoCarousel photos={galleryPhotos} />
           </Reveal>
+          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute bottom-2.5 left-0 w-44 -scale-y-100" />
+          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute bottom-2.5 right-0 w-44 -scale-100" />
         </section>
       </main>
     </div>
