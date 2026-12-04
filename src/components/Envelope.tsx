@@ -18,8 +18,8 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
     if (opening) return;
     setOpening(true);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 8600);
-    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 10400);
+    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 8200);
+    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 9700);
   };
 
   if (dismissed) return null;
@@ -38,6 +38,8 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
           <img src={openedImg.url} alt="" aria-hidden="true" className="pe-center-cover pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <img src={goldImg.url} alt="" aria-hidden="true" className="pe-loose-seal pe-flap-seal pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <div className="pe-aperture-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="pe-rays-primary pointer-events-none" aria-hidden="true" />
+          <div className="pe-rays-fine pointer-events-none" aria-hidden="true" />
           <Button
             variant="ghost"
             type="button"
