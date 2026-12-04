@@ -356,20 +356,19 @@ html, body { font-family: var(--font-serif); }
   background: linear-gradient(180deg, var(--pe-flash-amber), var(--pe-flash-gold) 48%, var(--pe-light-core));
 }
 .pe-interior-paper, .pe-flap-photo { clip-path: var(--pe-flap-shape); }
-.pe-flap-seal { mask-image: radial-gradient(ellipse 18.5% 11.5% at 50% 49.5%, #000 82%, transparent 100%); }
-.pe-top-flap { opacity: 0; transform-origin: 50% 0%; backface-visibility: hidden; transform-style: preserve-3d; }
+.pe-flap-photo { mask-image: radial-gradient(ellipse 20% 13% at 50% 49.5%, transparent 86%, #000 100%); }
+/* The seal is a child of the flap: the flap rotates about its top edge and the seal counter-rotates about its top edge (so no part of it dips behind the flap plane), so it rides the flap tip as one piece while still facing the viewer. */
+.pe-flap-seal { mask-image: radial-gradient(ellipse 18.5% 11.5% at 50% 49.5%, #000 82%, transparent 100%); transform-origin: 50% 37.5%; }
+.pe-top-flap { visibility: hidden; transform-origin: 50% 0%; transform-style: preserve-3d; }
 .pe-top-flap::after { content: ""; position: absolute; inset: 0; clip-path: var(--pe-flap-shape); background: linear-gradient(0deg, oklch(0.2 0.04 255 / .55), transparent 70%); opacity: 0; }
-.is-opening .pe-top-flap::after { animation: pe-flap-shade 2.4s cubic-bezier(.45,0,.25,1) 4.5s forwards; }
+.is-opening .pe-top-flap::after { animation: pe-flap-shade 2.2s cubic-bezier(.45,0,.25,1) 4.5s forwards, pe-flap-fade .6s ease-in-out 6.5s forwards; }
 @keyframes pe-flap-shade { 0% { opacity: 0; } 60% { opacity: .9; } 100% { opacity: 1; } }
 .is-opening .pe-interior { animation: pe-interior-show .01s linear 4.5s forwards; }
-.is-opening .pe-top-flap { animation: pe-flap-lift 2.4s cubic-bezier(.45,0,.25,1) 4.5s forwards; }
-.pe-loose-seal { opacity: 0; }
-.is-opening .pe-loose-seal { animation: pe-seal-rise 1.4s cubic-bezier(.45,0,.2,1) 4.5s forwards; }
-@keyframes pe-seal-rise {
-  0% { opacity: 1; transform: translateY(0); }
-  70% { opacity: 1; transform: translateY(-28.4%); }
-  100% { opacity: 0; transform: translateY(-28.4%); }
-}
+.is-opening .pe-top-flap { animation: pe-flap-lift 2.2s cubic-bezier(.45,0,.25,1) 4.5s forwards; }
+.is-opening .pe-flap-seal { animation: pe-seal-ride 2.2s cubic-bezier(.45,0,.25,1) 4.5s forwards; }
+.is-opening .pe-flap-photo { animation: pe-flap-fade .6s ease-in-out 6.5s forwards; }
+@keyframes pe-seal-ride { from { transform: rotateX(0deg) translateY(0) scale(1); } to { transform: rotateX(-60deg) translateY(0) scale(.75); } }
+@keyframes pe-flap-fade { from { opacity: 1; } to { opacity: 0; } }
 .pe-center-cover { opacity: 0; mask-image: radial-gradient(ellipse 30% 18% at 50% 49.5%, #000 72%, transparent 100%); }
 .is-opening .pe-center-cover { animation: pe-interior-show .45s ease-out 4.5s forwards; }
 .pe-aperture-glow {
@@ -388,17 +387,18 @@ html, body { font-family: var(--font-serif); }
   100% { opacity: 1; background-size: 110% 50%; }
 }
 @keyframes pe-interior-show { to { opacity: 1; } }
-.pe-opened-photo { opacity: 0; clip-path: var(--pe-flap-shape); }
+/* The reference photo's own seal is masked out: the only seal on screen is the one riding the flap. */
+.pe-opened-photo { opacity: 0; clip-path: var(--pe-flap-shape); mask-image: radial-gradient(ellipse 21% 13% at 50% 21.6%, transparent 82%, #000 100%); }
 .is-opening .pe-opened-photo { animation: pe-interior-show .01s linear 4.5s forwards; }
 @keyframes pe-opened-reveal {
   0% { opacity: 0; }
   45% { opacity: .45; }
   100% { opacity: 1; }
 }
+/* Never animate opacity on the flap (Chrome flattens preserve-3d while an opacity animation runs); it toggles visibility and its children fade instead. 60deg puts the seal where the opened-envelope photo shows it. */
 @keyframes pe-flap-lift {
-  0% { opacity: 1; transform: rotateX(0deg); }
-  85% { opacity: 1; transform: rotateX(84deg); }
-  100% { opacity: 0; transform: rotateX(90deg); }
+  from { visibility: visible; transform: rotateX(0deg); }
+  to { visibility: visible; transform: rotateX(60deg); }
 }
 .pe-flash {
   background-image: radial-gradient(circle, var(--pe-flash-white) 0%, var(--pe-light-core) 7%, var(--pe-flash-hot) 18%, var(--pe-flash-gold) 38%, var(--pe-flash-amber) 62%, var(--pe-flash-deep) 84%, transparent 100%);
@@ -418,6 +418,7 @@ html, body { font-family: var(--font-serif); }
 @media (prefers-reduced-motion: reduce) {
   .is-opening.photo-envelope { animation: none; }
   .is-opening .pe-reveal { animation: none; mask-size: 320% 320%; }
-  .is-opening .pe-golden-light, .is-opening .pe-top-flap, .is-opening .pe-interior, .is-opening .pe-flash, .is-opening .pe-loose-seal, .is-opening .pe-center-cover, .is-opening .pe-aperture-glow, .is-opening .pe-opened-photo { animation: none; opacity: 0; }
+  .is-opening .pe-top-flap { animation: none; visibility: hidden; }
+  .is-opening .pe-golden-light, .is-opening .pe-interior, .is-opening .pe-flash, .is-opening .pe-center-cover, .is-opening .pe-aperture-glow, .is-opening .pe-opened-photo { animation: none; opacity: 0; }
   .pe-seal { animation: none; }
 }

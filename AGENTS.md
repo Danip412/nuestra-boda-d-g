@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 - Wedding content (names, date, venue, schedule, WhatsApp number) lives only in src/lib/wedding.ts — one place to edit.
-- Envelope uses three user-supplied photos: reveal the gold photo over the blue with a radial mask from the seal, then show the opened-envelope photo only inside the flap V (under the lifting flap) plus a soft center patch, so nothing looks like a whole image laid over another; the seal layer rises with the flap.
+- Envelope uses three user-supplied photos: reveal the gold photo over the blue with a radial mask from the seal, then show the opened-envelope photo only inside the flap V (under the lifting flap) plus a soft center patch, so nothing looks like a whole image laid over another; the seal is a child of the flap and counter-rotates about its top edge so it rides the flap tip as one piece (never animate opacity on the flap, which flattens preserve-3d; toggle its visibility and fade its children instead).
 - Animate clipped gold-photo layers immediately after illumination: fade the original seal independently, lift the upper flap in perspective, and reveal the reference's raised seal and V-shaped light; keep the envelope mounted through the full-screen gold fade to reveal the existing cover without an abrupt cut.
 - Mobile-only layout capped at max-w-[480px].
 - The photo envelope must cover the whole mobile viewport: .pe-frame is sized to max(100vw, 100dvh * 704/1520), centered with left/top 50% + translate, images object-cover; the 480px cap applies only above 481px so the seal's percentage position keeps mapping to the photo.
