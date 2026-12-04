@@ -490,3 +490,28 @@ html, body { font-family: var(--font-serif); }
   .is-opening .pe-golden-light, .is-opening .pe-top-flap, .is-opening .pe-interior, .is-opening .pe-flash, .is-opening .pe-loose-seal, .is-opening .pe-center-cover, .is-opening .pe-aperture-glow, .is-opening .pe-opened-photo, .is-opening .pe-rays-primary, .is-opening .pe-rays-fine { animation: none; opacity: 0; }
   .pe-seal { animation: none; }
 }
+
+/* ---------- Portada: carrusel automático de fotos ---------- */
+.hero-carousel { position: absolute; inset: 0; overflow: hidden; background: var(--background); }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease-in-out; will-change: opacity; }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transform-origin: 50% 42%; }
+.hero-slide.is-active img { animation: hero-drift 6.4s ease-out both; }
+@keyframes hero-drift { from { transform: scale(1.03); } to { transform: scale(1.12); } }
+
+/* Velo azul claro (derivado del azul grisáceo) para que el texto se lea sobre la foto */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    oklch(0.928 0.035 232 / 0.7) 0%,
+    oklch(0.905 0.042 232 / 0.5) 42%,
+    oklch(0.885 0.048 232 / 0.62) 78%,
+    oklch(0.87 0.05 232 / 0.76) 100%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+  .hero-slide.is-active img { animation: none; }
+}

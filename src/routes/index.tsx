@@ -3,9 +3,13 @@ import { useState } from "react";
 import { Envelope } from "@/components/Envelope";
 import { Reveal } from "@/components/Reveal";
 import { Countdown } from "@/components/Countdown";
+import { HeroCarousel, type HeroPhoto } from "@/components/HeroCarousel";
 import { Rsvp } from "@/components/Rsvp";
 import { wedding } from "@/lib/wedding";
-import arch from "@/assets/arch-swans.jpg";
+import coupleRing from "@/assets/couple_ring.jpg.asset.json";
+import coupleEmbrace from "@/assets/couple_embrace.jpg.asset.json";
+import coupleDusk from "@/assets/couple_dusk.jpg.asset.json";
+import coupleLawn from "@/assets/couple_lawn.jpg.asset.json";
 import venue from "@/assets/venue.jpg";
 import roses from "@/assets/roses.png";
 import dresscode from "@/assets/dresscode.png";
@@ -24,6 +28,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const heroPhotos: HeroPhoto[] = [
+  { src: coupleRing.url, alt: "Gabriela y Daniel" },
+  { src: coupleEmbrace.url, alt: "Gabriela y Daniel" },
+  { src: coupleDusk.url, alt: "Gabriela y Daniel" },
+  { src: coupleLawn.url, alt: "Gabriela y Daniel" },
+];
+
 function Ornament() {
   return <div className="mx-auto my-2 h-px w-24 bg-linear-to-r from-transparent via-gold to-transparent" />;
 }
@@ -40,7 +51,7 @@ function Index() {
       <Envelope onOpened={() => setOpened(true)} />
       <main className={`mx-auto max-w-[480px] overflow-hidden bg-background text-center ${opened ? "fade-in-slow" : "h-dvh"}`}>
         <section className="relative h-dvh min-h-[640px]">
-          <img src={arch} alt="" width={768} height={1344} className="absolute inset-0 h-full w-full object-cover" />
+          <HeroCarousel photos={heroPhotos} />
           <div className="relative flex h-full flex-col items-center pt-[22%] text-primary">
             <p className="font-script text-3xl">Nuestra Boda</p>
             <p className="mt-1 tracking-[0.3em]">{wedding.dateShort}</p>
