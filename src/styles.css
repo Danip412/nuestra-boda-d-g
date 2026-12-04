@@ -515,3 +515,47 @@ html, body { font-family: var(--font-serif); }
   .hero-slide { transition: none; }
   .hero-slide.is-active img { animation: none; }
 }
+
+/* ---------- Galería: carrusel fotográfico ---------- */
+.photo-carousel { margin-top: 0.5rem; }
+.pc-stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  box-shadow: 0 24px 48px -28px oklch(0.261 0.048 254.3 / 0.5);
+  background: var(--background);
+}
+/* filete dorado interior, como una lámina enmarcada */
+.pc-stage::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid color-mix(in oklab, var(--gold) 60%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+.pc-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease-in-out; }
+.pc-slide.is-active { opacity: 1; }
+.pc-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
+.pc-slide.is-active img { animation: pc-drift 5.4s ease-out both; }
+@keyframes pc-drift { from { transform: scale(1.04); } to { transform: scale(1.1); } }
+.pc-dots { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; }
+.pc-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: color-mix(in oklab, var(--gold) 32%, transparent);
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+.pc-dot.is-active { width: 22px; background: var(--gold); }
+.pc-dot:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .pc-slide { transition: none; }
+  .pc-slide.is-active img { animation: none; }
+  .pc-dot { transition: none; }
+}

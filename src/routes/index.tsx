@@ -4,12 +4,18 @@ import { Envelope } from "@/components/Envelope";
 import { Reveal } from "@/components/Reveal";
 import { Countdown } from "@/components/Countdown";
 import { HeroCarousel, type HeroPhoto } from "@/components/HeroCarousel";
+import { PhotoCarousel, type GalleryPhoto } from "@/components/PhotoCarousel";
 import { Rsvp } from "@/components/Rsvp";
 import { wedding } from "@/lib/wedding";
 import coupleRing from "@/assets/couple_ring.jpg.asset.json";
 import coupleEmbrace from "@/assets/couple_embrace.jpg.asset.json";
 import coupleDusk from "@/assets/couple_dusk.jpg.asset.json";
 import coupleLawn from "@/assets/couple_lawn.jpg.asset.json";
+import coupleLawnEmbrace from "@/assets/couple_lawn_embrace.jpg.asset.json";
+import coupleStump from "@/assets/couple_stump.jpg.asset.json";
+import coupleWalk from "@/assets/couple_walk.jpg.asset.json";
+import coupleForest from "@/assets/couple_forest.jpg.asset.json";
+import coupleTwilight from "@/assets/couple_twilight.jpg.asset.json";
 import venue from "@/assets/venue.jpg";
 import roses from "@/assets/roses.png";
 import dresscode from "@/assets/dresscode.png";
@@ -33,6 +39,14 @@ const heroPhotos: HeroPhoto[] = [
   { src: coupleEmbrace.url, alt: "Gabriela y Daniel" },
   { src: coupleDusk.url, alt: "Gabriela y Daniel" },
   { src: coupleLawn.url, alt: "Gabriela y Daniel" },
+];
+
+const galleryPhotos: GalleryPhoto[] = [
+  { src: coupleLawnEmbrace.url, alt: "Gabriela y Daniel abrazados en el césped" },
+  { src: coupleStump.url, alt: "Gabriela sentada en un tocón y Daniel besando su mejilla" },
+  { src: coupleWalk.url, alt: "Gabriela y Daniel caminando de la mano por el campo" },
+  { src: coupleForest.url, alt: "Gabriela y Daniel de espaldas tomados de la mano" },
+  { src: coupleTwilight.url, alt: "Gabriela y Daniel abrazados al caer la tarde" },
 ];
 
 function Ornament() {
@@ -146,6 +160,12 @@ function Index() {
           </Reveal>
           <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -bottom-4 -left-6 w-44 -scale-y-100" />
           <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -bottom-4 -right-6 w-44 -scale-100" />
+        </section>
+
+        <section className="px-6 pb-24 pt-2">
+          <Reveal>
+            <PhotoCarousel photos={galleryPhotos} />
+          </Reveal>
         </section>
       </main>
     </div>
