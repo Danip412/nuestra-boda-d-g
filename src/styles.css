@@ -310,10 +310,13 @@ html, body { font-family: var(--font-serif); }
 /* Photo envelope: image 1 (blue roses) → image 2 (gold) lit radially from the seal */
 .photo-envelope {
   --env-light: oklch(0.887 0.08 85);
-  --pe-light-core: oklch(0.99 0.045 92);
-  --pe-flash-white: oklch(1 0 0);
-  --pe-flash-gold: oklch(0.86 0.12 82);
-  --pe-flash-amber: oklch(0.7 0.15 68);
+  --pe-light-core: oklch(0.975 0.075 95);
+  --pe-flash-white: oklch(0.985 0.045 95);
+  --pe-flash-gold: oklch(0.877 0.18 93);
+  --pe-flash-amber: oklch(0.85 0.174 87);
+  --pe-flash-hot: oklch(0.93 0.175 96);
+  --pe-flash-deep: oklch(0.772 0.159 81);
+  --pe-flash-flood: oklch(0.86 0.17 90);
   --pe-flap-shape: polygon(0% 0%, 100% 0%, 58.5% 41.5%, 41.5% 41.5%);
   --pe-seal-shape: ellipse(17% 12% at 50% 50%);
 }
@@ -371,12 +374,12 @@ html, body { font-family: var(--font-serif); }
 .is-opening .pe-center-cover { animation: pe-interior-show .45s ease-out 4.5s forwards; }
 .pe-aperture-glow {
   opacity: 0;
-  background-image: radial-gradient(circle, var(--pe-flash-white) 0%, var(--pe-light-core) 10%, color-mix(in oklch, var(--pe-flash-gold) 85%, transparent) 30%, color-mix(in oklch, var(--pe-flash-amber) 40%, transparent) 50%, transparent 70%);
+  background-image: radial-gradient(circle, var(--pe-flash-white) 0%, var(--pe-light-core) 8%, var(--pe-flash-hot) 22%, color-mix(in oklch, var(--pe-flash-gold) 88%, transparent) 34%, color-mix(in oklch, var(--pe-flash-amber) 45%, transparent) 52%, transparent 70%);
   background-repeat: no-repeat;
   background-position: 50% 42%;
   background-size: 0% 0%;
   mix-blend-mode: screen;
-  filter: blur(14px) brightness(1.25) saturate(1.25);
+  filter: blur(14px) brightness(1.6) saturate(1.6);
 }
 .is-opening .pe-aperture-glow { animation: pe-aperture-light 2.8s cubic-bezier(.4,0,.2,1) 4.7s forwards; }
 @keyframes pe-aperture-light {
@@ -398,18 +401,19 @@ html, body { font-family: var(--font-serif); }
   100% { opacity: 0; transform: rotateX(90deg); }
 }
 .pe-flash {
-  background-image: radial-gradient(circle, var(--pe-flash-white) 0%, var(--pe-light-core) 8%, var(--env-light) 20%, var(--pe-flash-gold) 42%, var(--pe-flash-amber) 66%, var(--gold) 86%, transparent 100%);
+  background-image: radial-gradient(circle, var(--pe-flash-white) 0%, var(--pe-light-core) 7%, var(--pe-flash-hot) 18%, var(--pe-flash-gold) 38%, var(--pe-flash-amber) 62%, var(--pe-flash-deep) 84%, transparent 100%);
+  background-color: transparent;
   background-repeat: no-repeat;
   background-position: 50% 43%;
   background-size: 14% 14%;
   opacity: 0;
-  filter: blur(22px) brightness(1.45) saturate(1.3);
+  filter: blur(22px) brightness(1.7) saturate(1.45);
 }
 .is-opening .pe-flash { animation: pe-gold-burst 1.8s cubic-bezier(.2,.7,.2,1) 7.3s forwards; }
 @keyframes pe-gold-burst {
-  0% { opacity: 0; background-size: 14% 14%; filter: blur(22px) brightness(1.4) saturate(1.25); }
+  0% { opacity: 0; background-size: 14% 14%; background-color: transparent; filter: blur(22px) brightness(1.65) saturate(1.4); }
   25% { opacity: 1; }
-  100% { opacity: 1; background-size: 320% 320%; filter: blur(9px) brightness(1.2) saturate(1.25); }
+  100% { opacity: 1; background-size: 320% 320%; background-color: var(--pe-flash-flood); filter: blur(9px) brightness(1.45) saturate(1.35); }
 }
 @media (prefers-reduced-motion: reduce) {
   .is-opening.photo-envelope { animation: none; }
