@@ -18,8 +18,8 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
     if (opening) return;
     setOpening(true);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 8000);
-    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 10000);
+    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 8600);
+    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 10400);
   };
 
   if (dismissed) return null;
@@ -49,7 +49,7 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
           />
         </div>
       </div>
-      <div className="pe-flash pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="pe-flash pointer-events-none absolute -inset-16" aria-hidden="true" />
     </div>
   );
 }
