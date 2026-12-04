@@ -153,13 +153,11 @@ function Index() {
           </Reveal>
         </section>
 
-        <section className="relative px-8 pb-40 pt-16">
+        <section className="px-8 pb-12 pt-16">
           <Reveal>
             <Title>¡Te esperamos!</Title>
             <p className="mt-3 text-2xl text-primary">{wedding.groom} & {wedding.bride}</p>
           </Reveal>
-          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -bottom-4 -left-6 w-44 -scale-y-100" />
-          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -bottom-4 -right-6 w-44 -scale-100" />
         </section>
 
         <section className="px-6 pb-24 pt-2">
