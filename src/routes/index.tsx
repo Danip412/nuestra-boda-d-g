@@ -119,19 +119,21 @@ function Index() {
               Con la bendición de Dios y el amor de nuestras familias, queremos compartir contigo el día en que uniremos nuestras vidas.
             </p>
             <p className="mt-4 text-lg font-medium text-primary">{wedding.dateLabel}</p>
-            <div className="mt-6 rounded-2xl border border-gold/70 bg-gold/5 p-1.5 shadow-sm">
-              <div className="relative overflow-hidden rounded-xl ring-1 ring-gold/50">
-                <img
-                  src={coupleBokehEmbrace.url}
-                  alt="Gabriela y Daniel abrazados a punto de besarse"
-                  loading="lazy"
-                  width={1280}
-                  height={1920}
-                  className="mx-auto block max-h-[520px] w-full object-cover"
-                />
-                <GoldFloralSprig className="pointer-events-none absolute -left-2 -top-2 h-40 w-28 text-gold/90" />
-                <GoldFloralSprig className="pointer-events-none absolute -bottom-2 -right-2 h-40 w-28 rotate-180 text-gold/90" />
+            <div className="relative mt-20 mb-16">
+              <div className="rounded-2xl border border-gold/70 bg-gold/5 p-1.5 shadow-sm">
+                <div className="overflow-hidden rounded-xl ring-1 ring-gold/50">
+                  <img
+                    src={coupleBokehEmbrace.url}
+                    alt="Gabriela y Daniel abrazados a punto de besarse"
+                    loading="lazy"
+                    width={1280}
+                    height={1920}
+                    className="mx-auto block max-h-[520px] w-full object-cover"
+                  />
+                </div>
               </div>
+              <GoldFloralSprig className="pointer-events-none absolute -top-16 right-1 h-16 w-11 -scale-x-100 text-gold/90" />
+              <GoldFloralSprig className="pointer-events-none absolute -bottom-16 left-1 h-16 w-11 text-gold/90" />
             </div>
           </Reveal>
         </section>
