@@ -13,6 +13,7 @@ import coupleStump from "@/assets/couple_stump.jpg.asset.json";
 import coupleWalk from "@/assets/couple_walk.jpg.asset.json";
 import coupleForest from "@/assets/couple_forest.jpg.asset.json";
 import coupleTwilight from "@/assets/couple_twilight.jpg.asset.json";
+import coupleBokehEmbrace from "@/assets/couple_bokeh_embrace.jpg.asset.json";
 import rosesRelief from "@/assets/roses_navy_relief.png.asset.json";
 import dresscode from "@/assets/dresscode.png";
 
@@ -88,6 +89,16 @@ function Index() {
               Con la bendición de Dios y el amor de nuestras familias, queremos compartir contigo el día en que uniremos nuestras vidas.
             </p>
             <p className="mt-4 text-lg font-medium text-primary">{wedding.dateLabel}</p>
+            <div className="mt-6 overflow-hidden rounded-xl ring-1 ring-gold/40 shadow-sm">
+              <img
+                src={coupleBokehEmbrace.url}
+                alt="Gabriela y Daniel abrazados a punto de besarse"
+                loading="lazy"
+                width={1280}
+                height={1920}
+                className="mx-auto block max-h-[520px] w-full object-cover"
+              />
+            </div>
           </Reveal>
         </section>
 
