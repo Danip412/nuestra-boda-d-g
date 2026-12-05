@@ -310,16 +310,16 @@ html, body { font-family: var(--font-serif); }
 /* Photo envelope: image 1 (blue roses) → image 2 (gold) lit radially from the seal */
 .photo-envelope {
   --env-light: oklch(0.887 0.08 85);
-  --pe-light-core: oklch(0.99 0.012 250);
+  --pe-light-core: oklch(0.99 0 0);
   --pe-flash-white: oklch(1 0 0);
-  --pe-flash-gold: oklch(0.95 0.018 250);
-  --pe-flash-amber: oklch(0.87 0.022 250);
-  --pe-flash-hot: oklch(0.985 0.014 250);
-  --pe-flash-deep: oklch(0.8 0.025 250);
-  --pe-flash-flood: oklch(0.995 0.008 250);
+  --pe-flash-gold: oklch(0.96 0 0);
+  --pe-flash-amber: oklch(0.9 0 0);
+  --pe-flash-hot: oklch(0.99 0 0);
+  --pe-flash-deep: oklch(0.85 0 0);
+  --pe-flash-flood: oklch(0.995 0 0);
   --pe-ray-white: oklch(1 0 0);
-  --pe-ray-gold: oklch(0.955 0.015 250);
-  --pe-ray-amber: oklch(0.88 0.02 250);
+  --pe-ray-gold: oklch(0.96 0 0);
+  --pe-ray-amber: oklch(0.9 0 0);
   --pe-flap-shape: polygon(0% 0%, 100% 0%, 50% 50.5%);
   --pe-seal-shape: ellipse(17% 12% at 50% 50%);
 }
@@ -373,7 +373,7 @@ html, body { font-family: var(--font-serif); }
   80% { opacity: 1; transform: translateY(-28.4%) scale(1.01); }
   100% { opacity: 0; transform: translateY(-28.4%) scale(1); }
 }
-.pe-center-cover { opacity: 0; mask-image: radial-gradient(ellipse 30% 18% at 50% 49.5%, #000 72%, transparent 100%); }
+.pe-center-cover { opacity: 0; mask-image: radial-gradient(ellipse 30% 18% at 50% 49.5%, #000 72%, transparent 100%); filter: saturate(0.12) brightness(1.5) contrast(0.88); }
 .is-opening .pe-center-cover { animation: pe-interior-show .35s ease-out 4.5s forwards; }
 .pe-aperture-glow {
   opacity: 0;
@@ -456,7 +456,7 @@ html, body { font-family: var(--font-serif); }
   100% { opacity: .95; transform: translate(-50%, -50%) scale(2.15) rotate(-7deg); }
 }
 @keyframes pe-interior-show { to { opacity: 1; } }
-.pe-opened-photo { opacity: 0; clip-path: var(--pe-flap-shape); }
+.pe-opened-photo { opacity: 0; clip-path: var(--pe-flap-shape); filter: saturate(0.12) brightness(1.5) contrast(0.88); }
 .is-opening .pe-opened-photo { animation: pe-interior-show .01s linear 4.5s forwards; }
 @keyframes pe-opened-reveal {
   0% { opacity: 0; }
