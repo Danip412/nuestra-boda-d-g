@@ -18,6 +18,7 @@ import coupleForest from "@/assets/couple_forest.jpg.asset.json";
 import coupleTwilight from "@/assets/couple_twilight.jpg.asset.json";
 import venue from "@/assets/venue.jpg";
 import roses from "@/assets/roses.png";
+import goldRoses from "@/assets/roses_gold_3d.png.asset.json";
 import dresscode from "@/assets/dresscode.png";
 
 export const Route = createFileRoute("/")({
@@ -79,8 +80,8 @@ function Index() {
         </section>
 
         <section className="relative px-8 pb-16 pt-24">
-          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -left-6 -top-4 w-40" />
-          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute -right-6 -top-4 w-40 -scale-x-100" />
+          <img src={goldRoses.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -left-6 -top-4 w-40" />
+          <img src={goldRoses.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -right-6 -top-4 w-40 -scale-x-100" />
           <Reveal>
             <p className="font-script text-4xl text-primary">{wedding.groom} & {wedding.bride}</p>
             <p className="mt-1 italic text-muted-foreground">te invitan cordialmente</p>
