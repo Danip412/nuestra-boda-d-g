@@ -1,7 +1,7 @@
 // Datos de la boda: edita aquí nombres, fecha, lugar y teléfono.
 export const wedding = {
   bride: "Gabriela",
-  groom: "Daniel",
+  groom: "\nDaniel",
   initials: "D&G",
   dateISO: "2027-01-08T19:00:00-04:00",
   dateLabel: "Viernes, 8 de enero de 2027 · 7:00 PM",
