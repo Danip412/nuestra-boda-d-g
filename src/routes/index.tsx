@@ -74,7 +74,7 @@ function Index() {
           <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -left-6 -top-4 w-40" />
           <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -right-6 -top-4 w-40 -scale-x-100" />
           <Reveal>
-            <p className="font-script text-4xl text-primary">{wedding.groom} & {wedding.bride}</p>
+            <p className="font-script text-4xl text-gold">{wedding.groom} & {wedding.bride}</p>
             <p className="mt-1 italic text-gold">te invitan cordialmente</p>
             <div className="mt-6">
               <p className="font-script text-2xl text-primary">{wedding.guest}</p>
