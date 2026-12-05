@@ -16,7 +16,6 @@ import coupleStump from "@/assets/couple_stump.jpg.asset.json";
 import coupleWalk from "@/assets/couple_walk.jpg.asset.json";
 import coupleForest from "@/assets/couple_forest.jpg.asset.json";
 import coupleTwilight from "@/assets/couple_twilight.jpg.asset.json";
-import venue from "@/assets/venue.jpg";
 import roses from "@/assets/roses.png";
 import goldRoses from "@/assets/roses_gold_3d.png.asset.json";
 import dresscode from "@/assets/dresscode.png";
@@ -124,7 +123,6 @@ function Index() {
             <p className="mt-4 text-2xl text-primary">{wedding.venue}</p>
             <p className="mt-1 text-muted-foreground">{wedding.dateLabel}</p>
             <p className="text-muted-foreground">{wedding.address}</p>
-            <img src={venue} alt={wedding.venue} loading="lazy" width={1024} height={640} className="mt-6 w-full mix-blend-multiply" />
             <div className="mt-4 overflow-hidden rounded-xl border border-primary/15 shadow-sm">
               <iframe title="Mapa" className="h-56 w-full" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(wedding.mapsQuery)}&output=embed`} />
             </div>
