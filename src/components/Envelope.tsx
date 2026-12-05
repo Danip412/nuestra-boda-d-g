@@ -18,8 +18,8 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
     if (opening) return;
     setOpening(true);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 8200);
-    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 9700);
+    timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 7000);
+    dismissTimer.current = window.setTimeout(() => setDismissed(true), reducedMotion ? 250 : 8200);
   };
 
   if (dismissed) return null;
