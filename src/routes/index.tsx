@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Users } from "lucide-react";
 import { useState } from "react";
 import { Envelope } from "@/components/Envelope";
 import { Reveal } from "@/components/Reveal";
@@ -74,11 +75,19 @@ function Index() {
           <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -right-6 -top-4 w-40 -scale-x-100" />
           <Reveal>
             <p className="font-script text-4xl text-primary">{wedding.groom} & {wedding.bride}</p>
-            <p className="mt-1 italic text-muted-foreground">te invitan cordialmente</p>
+            <p className="mt-1 italic text-gold">te invitan cordialmente</p>
+            <div className="mt-6">
+              <p className="font-script text-2xl text-primary">{wedding.guest}</p>
+              <div className="mx-auto mt-2 h-px w-48 bg-gold/70" />
+            </div>
             <p className="mt-6 text-lg leading-relaxed text-foreground/80">
               Con la bendición de Dios y el amor de nuestras familias, queremos compartir contigo el día en que uniremos nuestras vidas.
             </p>
             <p className="mt-4 text-lg font-medium text-primary">{wedding.dateLabel}</p>
+            <p className="mt-3 flex items-center justify-center gap-2 text-primary">
+              <Users size={18} aria-hidden="true" />
+              <span>{wedding.guestCount} personas</span>
+            </p>
           </Reveal>
         </section>
 
