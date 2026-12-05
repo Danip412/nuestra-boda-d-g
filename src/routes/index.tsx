@@ -16,7 +16,7 @@ import coupleStump from "@/assets/couple_stump.jpg.asset.json";
 import coupleWalk from "@/assets/couple_walk.jpg.asset.json";
 import coupleForest from "@/assets/couple_forest.jpg.asset.json";
 import coupleTwilight from "@/assets/couple_twilight.jpg.asset.json";
-import roses from "@/assets/roses.png";
+import rosesRelief from "@/assets/roses_navy_relief.png.asset.json";
 import goldRoses from "@/assets/roses_gold_3d.png.asset.json";
 import dresscode from "@/assets/dresscode.png";
 
@@ -163,8 +163,8 @@ function Index() {
           <Reveal>
             <PhotoCarousel photos={galleryPhotos} />
           </Reveal>
-          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute bottom-2.5 left-0 w-44 -scale-y-100" />
-          <img src={roses} alt="" loading="lazy" width={1024} height={1024} className="pointer-events-none absolute bottom-2.5 right-0 w-44 -scale-100" />
+          <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-2.5 left-0 w-44 -scale-y-100" />
+          <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-2.5 right-0 w-44 -scale-100" />
         </section>
       </main>
     </div>
