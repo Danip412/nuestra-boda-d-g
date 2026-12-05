@@ -60,7 +60,7 @@ function Index() {
           <div className="relative flex h-full flex-col items-center pt-[22%] text-primary">
             <p className="font-script text-3xl">Nuestra Boda</p>
             <p className="mt-1 tracking-[0.3em]">{wedding.dateShort}</p>
-            <h1 className="mt-6 font-script text-7xl leading-[1.1]">
+            <h1 className="mt-[calc(1.5rem+20mm)] font-script text-7xl leading-[1.1]">
               <span className="block">{wedding.groom}</span>
               <span className="block text-4xl">&amp;</span>
               <span className="block">{wedding.bride}</span>
