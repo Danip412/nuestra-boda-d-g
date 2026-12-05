@@ -3,14 +3,10 @@ import { useState } from "react";
 import { Envelope } from "@/components/Envelope";
 import { Reveal } from "@/components/Reveal";
 import { Countdown } from "@/components/Countdown";
-import { HeroCarousel, type HeroPhoto } from "@/components/HeroCarousel";
 import { PhotoCarousel, type GalleryPhoto } from "@/components/PhotoCarousel";
 import { Rsvp } from "@/components/Rsvp";
 import { wedding } from "@/lib/wedding";
-import coupleRing from "@/assets/couple_ring.jpg.asset.json";
-import coupleEmbrace from "@/assets/couple_embrace.jpg.asset.json";
-import coupleDusk from "@/assets/couple_dusk.jpg.asset.json";
-import coupleLawn from "@/assets/couple_lawn.jpg.asset.json";
+import heroCover from "@/assets/hero_cover.jpg.asset.json";
 import coupleLawnEmbrace from "@/assets/couple_lawn_embrace.jpg.asset.json";
 import coupleStump from "@/assets/couple_stump.jpg.asset.json";
 import coupleWalk from "@/assets/couple_walk.jpg.asset.json";
@@ -32,13 +28,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const heroPhotos: HeroPhoto[] = [
-  { src: coupleRing.url, alt: "Gabriela y Daniel" },
-  { src: coupleEmbrace.url, alt: "Gabriela y Daniel" },
-  { src: coupleDusk.url, alt: "Gabriela y Daniel" },
-  { src: coupleLawn.url, alt: "Gabriela y Daniel" },
-];
 
 const galleryPhotos: GalleryPhoto[] = [
   { src: coupleLawnEmbrace.url, alt: "Gabriela y Daniel abrazados en el césped" },
@@ -64,7 +53,10 @@ function Index() {
       <Envelope onOpened={() => setOpened(true)} />
       <main className={`mx-auto max-w-[480px] overflow-hidden bg-background text-center ${opened ? "fade-in-slow" : "h-dvh"}`}>
         <section className="relative h-dvh min-h-[640px]">
-          <HeroCarousel photos={heroPhotos} />
+          <div className="hero-static" aria-hidden="true">
+            <img src={heroCover.url} alt="Gabriela y Daniel" fetchPriority="high" />
+          </div>
+          <div className="hero-veil" aria-hidden="true" />
           <div className="relative flex h-full flex-col items-center pt-[22%] text-primary">
             <p className="font-script text-3xl">Nuestra Boda</p>
             <p className="mt-1 tracking-[0.3em]">{wedding.dateShort}</p>
