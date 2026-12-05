@@ -69,9 +69,9 @@ function Index() {
             <p className="font-script text-3xl">Nuestra Boda</p>
             <p className="mt-1 tracking-[0.3em]">{wedding.dateShort}</p>
             <h1 className="mt-6 font-script text-7xl leading-[1.1]">
-              {wedding.groom}
+              <span className="block">{wedding.groom}</span>
               <span className="block text-4xl">&amp;</span>
-              {wedding.bride}
+              <span className="block">{wedding.bride}</span>
             </h1>
             <p className="mt-4 italic tracking-wide">¡Nos casamos!</p>
           </div>
