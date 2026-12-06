@@ -90,6 +90,18 @@ function Index() {
             <p className="mt-6 text-lg leading-relaxed text-foreground/80">
               Con la bendición de Dios y el amor de nuestras familias, queremos compartir contigo el día en que uniremos nuestras vidas.
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                const target = document.getElementById("confirmar-asistencia");
+                if (!target) return;
+                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+              }}
+              className="mt-8 inline-block rounded-full border border-gold bg-gold/10 px-7 py-3 text-sm font-medium uppercase tracking-[0.18em] text-gold shadow-sm transition-colors hover:bg-gold/20"
+            >
+              Confirmar asistencia
+            </button>
           </Reveal>
         </section>
 
@@ -163,7 +175,7 @@ function Index() {
           </Reveal>
         </section>
 
-        <section className="px-8 py-14">
+        <section id="confirmar-asistencia" className="scroll-mt-6 px-8 py-14">
           <Reveal>
             <Title>Confirma tu asistencia</Title>
             <Ornament />
