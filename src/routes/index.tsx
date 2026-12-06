@@ -17,7 +17,7 @@ import coupleEmbrace from "@/assets/couple_embrace.jpg.asset.json";
 import coupleBokehEmbrace from "@/assets/couple_bokeh_embrace.jpg.asset.json";
 import polaroidBlueBg from "@/assets/polaroid_blue_bg.jpg.asset.json";
 import rosesRelief from "@/assets/roses_navy_relief.png.asset.json";
-import dresscode from "@/assets/dresscode.png";
+import dresscodeFormal from "@/assets/dresscode_formal.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -170,9 +170,9 @@ function Index() {
             <Title>Código de vestimenta</Title>
             <Ornament />
             <p className="mt-4 text-lg leading-relaxed text-foreground/80">
-              Formal. Te pedimos vestir de negro, vino o tonos oscuros para la celebración.
+              Formal. Te esperamos con tu mejor sonrisa para celebrarlo juntos.
             </p>
-            <img src={dresscode} alt="Invitados con vestimenta formal" loading="lazy" width={1024} height={640} className="mt-6 w-full" />
+            <img src={dresscodeFormal.url} alt="Esmoquin formal y vestido largo de gala colgados de perchas" loading="lazy" width={1024} height={1024} className="mt-6 w-full" />
           </Reveal>
         </section>
 
