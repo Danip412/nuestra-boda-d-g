@@ -13,7 +13,9 @@ import coupleStump from "@/assets/couple_stump.jpg.asset.json";
 import coupleWalk from "@/assets/couple_walk.jpg.asset.json";
 import coupleForest from "@/assets/couple_forest.jpg.asset.json";
 import coupleTwilight from "@/assets/couple_twilight.jpg.asset.json";
+import coupleEmbrace from "@/assets/couple_embrace.jpg.asset.json";
 import coupleBokehEmbrace from "@/assets/couple_bokeh_embrace.jpg.asset.json";
+import polaroidBlueBg from "@/assets/polaroid_blue_bg.jpg.asset.json";
 import rosesRelief from "@/assets/roses_navy_relief.png.asset.json";
 import dresscode from "@/assets/dresscode.png";
 
@@ -47,36 +49,6 @@ function Title({ children }: { children: string }) {
   return <h2 className="font-script text-5xl text-primary">{children}</h2>;
 }
 
-function GoldFloralSprig({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 140 200"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.35"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M8 8C30 39 48 72 68 105C88 138 109 166 132 192" />
-      <path d="M30 42C18 40 12 32 11 21C23 23 30 30 30 42Z" />
-      <path d="M42 61C53 57 60 48 60 38C49 41 42 49 42 61Z" />
-      <path d="M70 108C58 106 51 98 49 87C61 89 69 97 70 108Z" />
-      <path d="M87 135C99 132 106 123 107 112C95 115 87 124 87 135Z" />
-      <path d="M108 163C97 161 90 154 88 144C99 145 107 153 108 163Z" />
-      <path d="M54 83C43 78 41 66 48 60C50 49 62 46 69 53C80 52 86 63 80 72C83 82 73 91 63 86C60 88 57 86 54 83Z" />
-      <path d="M58 77C53 72 56 64 62 63C69 60 75 66 72 72C70 78 63 81 58 77Z" />
-      <path d="M63 63C62 69 64 74 70 77M48 60C55 61 59 65 60 71M80 72C74 70 69 72 66 78" />
-      <path d="M101 148C94 141 97 131 105 128C108 119 119 118 124 126C134 128 136 139 128 145C127 155 115 159 108 152C105 153 103 151 101 148Z" />
-      <path d="M107 145C102 140 106 133 112 133C119 131 124 138 120 143C117 149 111 149 107 145Z" />
-      <path d="M105 128C111 130 114 134 113 140M124 126C122 133 118 136 112 136M128 145C122 141 116 142 112 148" />
-      <circle cx="8" cy="8" r="2.2" />
-      <circle cx="132" cy="192" r="1.8" />
-    </svg>
-  );
-}
-
 function Index() {
   const [opened, setOpened] = useState(false);
 
@@ -101,7 +73,7 @@ function Index() {
           </div>
         </section>
 
-        <section className="relative px-8 pb-16 pt-24">
+        <section className="relative px-8 pb-10 pt-24">
           <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -left-6 -top-4 w-40" />
           <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -right-6 -top-4 w-40 -scale-x-100" />
           <Reveal>
@@ -119,23 +91,41 @@ function Index() {
               Con la bendición de Dios y el amor de nuestras familias, queremos compartir contigo el día en que uniremos nuestras vidas.
             </p>
             <p className="mt-4 text-lg font-medium text-primary">{wedding.dateLabel}</p>
-            <div className="relative mt-20 mb-16">
-              <div className="rounded-2xl border border-gold/70 bg-gold/5 p-1.5 shadow-sm">
-                <div className="overflow-hidden rounded-xl ring-1 ring-gold/50">
+          </Reveal>
+        </section>
+
+        <section className="photo-set px-8 py-12" aria-label="Fotos de Daniel y Gabriela">
+          <img src={polaroidBlueBg.url} alt="" loading="lazy" aria-hidden="true" className="photo-set-bg" />
+          <div className="relative z-10 mx-auto flex max-w-[272px] flex-col items-center gap-8">
+            <Reveal className="polaroid-reveal polaroid-from-right">
+              <figure className="polaroid-card">
+                <div className="polaroid-photo">
+                  <img
+                    src={coupleEmbrace.url}
+                    alt="Gabriela apoyando la cabeza en el hombro de Daniel"
+                    loading="lazy"
+                    width={1280}
+                    height={1920}
+                    className="object-[50%_22%]"
+                  />
+                </div>
+              </figure>
+            </Reveal>
+            <Reveal className="polaroid-reveal polaroid-from-left">
+              <figure className="polaroid-card">
+                <div className="polaroid-photo">
                   <img
                     src={coupleBokehEmbrace.url}
                     alt="Gabriela y Daniel abrazados a punto de besarse"
                     loading="lazy"
                     width={1280}
                     height={1920}
-                    className="mx-auto block max-h-[520px] w-full object-cover"
+                    className="object-[50%_28%]"
                   />
                 </div>
-              </div>
-              <GoldFloralSprig className="pointer-events-none absolute -top-16 right-1 h-16 w-11 -scale-x-100 text-gold/90" />
-              <GoldFloralSprig className="pointer-events-none absolute -bottom-16 left-1 h-16 w-11 text-gold/90" />
-            </div>
-          </Reveal>
+              </figure>
+            </Reveal>
+          </div>
         </section>
 
         <section className="px-6 py-14">
