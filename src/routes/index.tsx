@@ -90,7 +90,6 @@ function Index() {
             <p className="mt-6 text-lg leading-relaxed text-foreground/80">
               Con la bendición de Dios y el amor de nuestras familias, queremos compartir contigo el día en que uniremos nuestras vidas.
             </p>
-            <p className="mt-4 text-lg font-medium text-primary">{wedding.dateLabel}</p>
           </Reveal>
         </section>
 
@@ -133,6 +132,7 @@ function Index() {
             <Title>La celebración comienza en</Title>
             <Ornament />
             <div className="mt-6"><Countdown target={wedding.dateISO} /></div>
+            <p className="mt-6 text-lg font-medium text-primary">{wedding.dateLabel}</p>
           </Reveal>
         </section>
 
