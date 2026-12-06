@@ -102,7 +102,7 @@ function Index() {
             >
               Confirmar asistencia
             </button>
-            <p className="mt-4 text-base font-medium text-primary">Nos hará muy felices que asistas</p>
+            <p className="mt-[calc(1rem+20mm)] text-base font-medium text-primary">Nos hará muy felices que asistas</p>
           </Reveal>
         </section>
 
