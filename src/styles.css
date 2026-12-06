@@ -235,6 +235,18 @@ html, body { font-family: var(--font-serif); }
 @keyframes seal-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 .seal-pulse { animation: seal-pulse 2.4s ease-in-out infinite; }
 
+/* Heartbeat pulse for the RSVP call-to-action */
+@keyframes btn-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in oklch, var(--gold) 45%, transparent); }
+  25% { transform: scale(1.045); box-shadow: 0 0 18px 4px color-mix(in oklch, var(--gold) 30%, transparent); }
+  50% { transform: scale(1.02); box-shadow: 0 0 0 0 transparent; }
+  75% { transform: scale(1.045); box-shadow: 0 0 18px 4px color-mix(in oklch, var(--gold) 30%, transparent); }
+}
+.btn-pulse { animation: btn-pulse 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-pulse { animation: none; }
+}
+
 /* Aparición al hacer scroll */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
 .reveal.in { opacity: 1; transform: none; }

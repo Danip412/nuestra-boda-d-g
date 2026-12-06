@@ -98,7 +98,7 @@ function Index() {
                 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
                 target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
               }}
-              className="mt-8 inline-block rounded-full border border-gold bg-gold/10 px-7 py-3 text-sm font-medium uppercase tracking-[0.18em] text-gold shadow-sm transition-colors hover:bg-gold/20"
+              className="btn-pulse mt-8 inline-block rounded-full border border-gold bg-gold/10 px-7 py-3 text-sm font-medium uppercase tracking-[0.18em] text-gold shadow-sm transition-colors hover:bg-gold/20"
             >
               Confirmar asistencia
             </button>
