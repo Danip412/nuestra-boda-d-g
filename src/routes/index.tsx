@@ -136,23 +136,6 @@ function Index() {
           </Reveal>
         </section>
 
-        <section className="px-8 py-14">
-          <Reveal>
-            <Title>Itinerario</Title>
-            <Ornament />
-            <ol className="relative mx-auto mt-8 w-full max-w-xs">
-              <div className="absolute bottom-3 left-1/2 top-3 w-px -translate-x-1/2 bg-primary/30" />
-              {wedding.schedule.map((s) => (
-                <li key={s.time} className="relative grid grid-cols-[1fr_24px_1fr] items-center gap-4 py-4">
-                  <span className="text-right text-xl text-primary">{s.time}</span>
-                  <span className="mx-auto h-3 w-3 rounded-full bg-primary ring-4 ring-background" />
-                  <span className="text-left text-foreground/80">{s.label}</span>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-        </section>
-
         <section className="px-6 py-14">
           <Reveal>
             <Title>Ubicación</Title>
