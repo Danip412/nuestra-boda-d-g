@@ -532,6 +532,18 @@ html, body { font-family: var(--font-serif); }
   .hero-static img { animation: none; transform: scale(1.04); }
 }
 
+/* ---------- Código de vestimenta: fondo azul claro, etiquetas doradas ---------- */
+.dresscode-section {
+  background: linear-gradient(180deg, oklch(0.93 0.035 232) 0%, oklch(0.893 0.046 232) 100%);
+}
+.dresscode-label {
+  font-family: var(--font-script);
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--gold);
+  text-shadow: 0 1px 0 color-mix(in oklch, var(--gold) 35%, transparent);
+}
+
 /* ---------- Galería: carrusel fotográfico ---------- */
 .photo-carousel { margin-top: 0.5rem; }
 .pc-stage {

@@ -17,7 +17,7 @@ import coupleEmbrace from "@/assets/couple_embrace.jpg.asset.json";
 import coupleBokehEmbrace from "@/assets/couple_bokeh_embrace.jpg.asset.json";
 import polaroidBlueBg from "@/assets/polaroid_blue_bg.jpg.asset.json";
 import rosesRelief from "@/assets/roses_navy_relief.png.asset.json";
-import dresscodeFormal from "@/assets/dresscode_formal.png.asset.json";
+import dresscodeBn from "@/assets/dresscode_black_beige.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -165,14 +165,18 @@ function Index() {
           </Reveal>
         </section>
 
-        <section className="relative px-6 py-14">
+        <section className="dresscode-section relative px-6 py-14">
           <Reveal>
             <Title>Código de vestimenta</Title>
             <Ornament />
             <p className="mt-4 text-lg leading-relaxed text-foreground/80">
               Formal. Te esperamos con tu mejor sonrisa para celebrarlo juntos.
             </p>
-            <img src={dresscodeFormal.url} alt="Esmoquin formal y vestido largo de gala colgados de perchas" loading="lazy" width={1024} height={1024} className="mt-6 w-full" />
+            <div className="mt-8 grid grid-cols-2">
+              <span className="dresscode-label text-center">Ellos</span>
+              <span className="dresscode-label text-center">Ellas</span>
+            </div>
+            <img src={dresscodeBn.url} alt="Esmoquin negro y vestido largo beige colgados de perchas" loading="lazy" width={1024} height={1024} className="mt-1 w-full" />
           </Reveal>
         </section>
 
