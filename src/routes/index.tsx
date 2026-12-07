@@ -7,6 +7,7 @@ import { Countdown } from "@/components/Countdown";
 import { PhotoCarousel, type GalleryPhoto } from "@/components/PhotoCarousel";
 import { Rsvp } from "@/components/Rsvp";
 import { wedding } from "@/lib/wedding";
+import { findGuest, guests } from "@/lib/guests";
 import heroCover from "@/assets/hero_cover.jpg.asset.json";
 import coupleLawnEmbrace from "@/assets/couple_lawn_embrace.jpg.asset.json";
 import coupleStump from "@/assets/couple_stump.jpg.asset.json";
@@ -30,6 +31,8 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>): { i?: string } =>
+    typeof search["i"] === "string" ? { i: search["i"] } : {},
   component: Index,
 });
 
@@ -51,6 +54,8 @@ function Title({ children }: { children: string }) {
 
 function Index() {
   const [opened, setOpened] = useState(false);
+  const { i } = Route.useSearch();
+  const guest = findGuest(i) ?? guests[0];
 
   return (
     <div className="min-h-dvh bg-background">
@@ -80,11 +85,11 @@ function Index() {
             <p className="font-script text-4xl text-gold">{wedding.groom} & {wedding.bride}</p>
             <p className="mt-1 italic text-gold">te invitan cordialmente</p>
             <div className="mt-6">
-              <p className="font-script text-2xl text-primary">{wedding.guest}</p>
+              <p className="font-script text-2xl text-primary">{guest?.name}</p>
               <div className="mx-auto mt-2 h-px w-48 bg-gold/70" />
               <p className="mt-3 flex items-center justify-center gap-2 text-primary">
                 <Users size={18} aria-hidden="true" />
-                <span>{wedding.guestCount} personas</span>
+                <span>{guest?.passes} {guest?.passes === 1 ? "persona" : "personas"}</span>
               </p>
             </div>
             <p className="mt-6 text-lg leading-relaxed text-foreground/80">
@@ -185,7 +190,7 @@ function Index() {
             <Title>Confirma tu asistencia</Title>
             <Ornament />
             <p className="mb-8 mt-4 text-lg text-foreground/80">Para preparar todo con cariño, por favor confírmanos tu asistencia.</p>
-            <Rsvp />
+            <Rsvp key={guest?.id} guest={guest} />
           </Reveal>
         </section>
 

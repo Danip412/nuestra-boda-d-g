@@ -10,8 +10,6 @@ export const wedding = {
   address: "Barrio Sucre, calle #1, Local 3-114",
   mapsQuery: "7.7619255,-72.2079648",
   whatsapp: "584247236944", // número con código de país, sin + ni espacios
-  guest: "Familia Rodríguez Paredes", // invitado bajo la línea dorada
-  guestCount: 5, // personas indicadas bajo la fecha
   schedule: [
     { time: "7 PM", label: "Ceremonia" },
     { time: "8 PM", label: "Recepción" },
