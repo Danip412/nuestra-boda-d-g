@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { Countdown } from "@/components/Countdown";
 import { PhotoCarousel, type GalleryPhoto } from "@/components/PhotoCarousel";
 import { Rsvp } from "@/components/Rsvp";
+import { GiftRegistry } from "@/components/GiftRegistry";
 import { wedding } from "@/lib/wedding";
 import { findGuest, guests } from "@/lib/guests";
 import heroCover from "@/assets/hero_cover.jpg.asset.json";
@@ -182,6 +183,14 @@ function Index() {
               <span className="dresscode-label text-center">Ellas</span>
             </div>
             <img src={dresscodeBn.url} alt="Esmoquin negro y vestido largo beige colgados de perchas" loading="lazy" width={1024} height={1024} className="mt-1 w-full" />
+          </Reveal>
+        </section>
+
+        <section className="px-8 py-14">
+          <Reveal>
+            <Title>Mesa de Regalos</Title>
+            <Ornament />
+            <div className="mt-6"><GiftRegistry /></div>
           </Reveal>
         </section>
 

@@ -17,3 +17,11 @@ export const wedding = {
     { time: "10 PM", label: "¡A bailar!" },
   ],
 };
+
+// Mesa de regalos: datos para transferencia o pago móvil en bolívares.
+export const giftBank = {
+  holder: "Daniel Rodriguez",
+  phone: "04247196568",
+  idNumber: "27462451",
+  bank: "Mercantil",
+};
