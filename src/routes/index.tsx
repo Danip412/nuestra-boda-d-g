@@ -89,7 +89,7 @@ function Index() {
               <div className="mx-auto mt-2 h-px w-48 bg-gold/70" />
               <p className="mt-3 flex items-center justify-center gap-2 text-primary">
                 <Users size={18} aria-hidden="true" />
-                <span>{guest?.passes} {guest?.passes === 1 ? "persona" : "personas"}</span>
+                <span>{guest?.passes === null ? "Pases ilimitados" : `${guest?.passes ?? 1} ${guest?.passes === 1 ? "persona" : "personas"}`}</span>
               </p>
             </div>
             <p className="mt-6 text-lg leading-relaxed text-foreground/80">
