@@ -9,7 +9,7 @@ export const wedding = {
   venue: "Centro Cristiano SION",
   address: "Barrio Sucre, calle #1, Local 3-114",
   mapsQuery: "7.7619255,-72.2079648",
-  whatsapp: "584247236944", // número con código de país, sin + ni espacios
+  whatsapp: "584247196568", // número con código de país, sin + ni espacios
   schedule: [
     { time: "7 PM", label: "Ceremonia" },
     { time: "8 PM", label: "Recepción" },

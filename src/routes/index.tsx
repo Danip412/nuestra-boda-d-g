@@ -221,8 +221,8 @@ function Index() {
             <Reveal>
               <PhotoCarousel photos={galleryPhotos} />
             </Reveal>
-            <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-10 left-0 z-10 w-44 -scale-y-100" />
-            <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-10 right-0 z-10 w-44 -scale-100" />
+            <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-[calc(2.5rem-20mm)] left-0 z-10 w-44 -scale-y-100" />
+            <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-[calc(2.5rem-20mm)] right-0 z-10 w-44 -scale-100" />
           </div>
         </section>
       </main>
