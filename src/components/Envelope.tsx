@@ -4,7 +4,7 @@ import goldImg from "@/assets/envelope_gold_v2.png.asset.json";
 import openedImg from "@/assets/envelope_open_v2.png.asset.json";
 import { Button } from "@/components/ui/button";
 
-export function Envelope({ onOpened }: { onOpened: () => void }) {
+export function Envelope({ onOpened, onOpening }: { onOpened: () => void; onOpening?: () => void }) {
   const [opening, setOpening] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const timer = useRef<number | null>(null);
@@ -16,6 +16,7 @@ export function Envelope({ onOpened }: { onOpened: () => void }) {
 
   const open = () => {
     if (opening) return;
+    onOpening?.();
     setOpening(true);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     timer.current = window.setTimeout(onOpened, reducedMotion ? 250 : 7000);

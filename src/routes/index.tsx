@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Users } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Envelope } from "@/components/Envelope";
+import { InvitationMusic, type InvitationMusicHandle } from "@/components/InvitationMusic";
 import { Reveal } from "@/components/Reveal";
 import { Countdown } from "@/components/Countdown";
 import { PhotoCarousel, type GalleryPhoto } from "@/components/PhotoCarousel";
@@ -55,12 +56,17 @@ function Title({ children }: { children: string }) {
 
 function Index() {
   const [opened, setOpened] = useState(false);
+  const musicRef = useRef<InvitationMusicHandle>(null);
   const { i } = Route.useSearch();
   const guest = findGuest(i) ?? guests[0];
 
   return (
     <div className="min-h-dvh bg-background">
-      <Envelope onOpened={() => setOpened(true)} />
+      <InvitationMusic ref={musicRef} visible={opened} />
+      <Envelope onOpening={() => musicRef.current?.prepare()} onOpened={() => {
+        setOpened(true);
+        musicRef.current?.start();
+      }} />
       <main className={`mx-auto max-w-[480px] overflow-hidden bg-background text-center ${opened ? "fade-in-slow" : "h-dvh"}`}>
         <section className="relative h-dvh min-h-[640px]">
           <div className="hero-static" aria-hidden="true">
