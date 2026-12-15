@@ -1,0 +1,31 @@
+# Se ejecuta a mano UNA vez (pestaña Actions → "Copiar fotos y música de Lovable" → Run workflow).
+# Descarga las fotos y la música desde tu invitación publicada en Lovable
+# y las guarda en public/media/ dentro de este repositorio.
+name: Copiar fotos y música de Lovable
+
+on:
+  workflow_dispatch:
+    inputs:
+      lovable_url:
+        description: "Dirección de tu invitación publicada en Lovable (ej. https://nuestra-boda.lovable.app)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/descargar-medios.mjs "${{ inputs.lovable_url }}"
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/media
+          git commit -m "Copiar fotos y música de Lovable a public/media" || echo "Sin cambios"
+          git push
