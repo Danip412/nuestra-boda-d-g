@@ -29,7 +29,21 @@ const groups: { kind: GuestKind; title: string }[] = [
 function GuestRow({ guest, origin }: { guest: Guest; origin: string }) {
   const [copied, setCopied] = useState(false);
   const link = inviteLink(origin, guest);
-  const share = `Hola ${guest.name}, con mucho cariño te enviamos nuestra invitación de boda: ${link}`;
+    const personas =
+    guest.passes === null
+      ? "pases ilimitados"
+      : `${guest.passes} ${guest.passes === 1 ? "persona" : "personas"}`;
+  const share = [
+    `¡Hola! ${guest.name} ✨💒`,
+    "Te escribimos porque se viene un día muy especial para nosotros, el más esperado de todos y no queremos que faltes:",
+    "¡NOS CASAMOS! 💙 diremos que sí ✨",
+    "Un matrimonio es la complicidad de ser equipo en todo, y la verdad es que la fiesta y la alegría no estarían completas sin ti.",
+    `Puedes abrir tu tarjeta digital aquí: ${link}`,
+    "📝 Ten en cuenta por favor:",
+    `• Invitación válida para: ${personas}`,
+    "• Agradecemos que nos confirmes tu asistencia antes del 30 de diciembre.",
+    "¡Esperamos con muchísima emoción poder celebrar este día tan especial juntos! 🥂✨",
+  ].join("\n");
   const copy = async () => {
     await navigator.clipboard.writeText(link);
     setCopied(true);
