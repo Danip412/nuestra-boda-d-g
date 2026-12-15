@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Music2, VolumeX } from "lucide-react";
 import music from "@/assets/wedding_golden_hour.mp3.asset.json";
+import { media } from "@/lib/media";
 import { createInvitationAudio } from "@/lib/invitation-audio";
 
 export type InvitationMusicHandle = { prepare: () => void; start: () => void };
@@ -28,7 +29,7 @@ export const InvitationMusic = forwardRef<InvitationMusicHandle, { visible: bool
   }, []);
 
   return <>
-    <audio ref={audioRef} src={music.url} preload="none" loop aria-label="Música de la invitación" onPause={() => setPlaying(false)} onError={() => setPlaying(false)} />
+    <audio ref={audioRef} src={media(music)} preload="none" loop aria-label="Música de la invitación" onPause={() => setPlaying(false)} onError={() => setPlaying(false)} />
     {visible && <button
       type="button"
       aria-label={playing ? "Pausar música" : "Reproducir música"}

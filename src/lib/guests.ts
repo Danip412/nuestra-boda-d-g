@@ -105,5 +105,5 @@ export function clampAttendees(value: number, passes: number | null): number {
 }
 
 export function inviteLink(origin: string, guest: Guest): string {
-  return `${origin}/?i=${encodeURIComponent(guest.id)}`;
+  return `${origin}${import.meta.env.BASE_URL}?i=${encodeURIComponent(guest.id)}`;
 }

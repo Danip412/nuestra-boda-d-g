@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import blueImg from "@/assets/envelope_blue_v2.png.asset.json";
 import goldImg from "@/assets/envelope_gold_v2.png.asset.json";
 import openedImg from "@/assets/envelope_open_v2.png.asset.json";
+import { media } from "@/lib/media";
 import { Button } from "@/components/ui/button";
 
 export function Envelope({ onOpened, onOpening }: { onOpened: () => void; onOpening?: () => void }) {
@@ -29,15 +30,15 @@ export function Envelope({ onOpened, onOpening }: { onOpened: () => void; onOpen
     <div className={`photo-envelope fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-primary ${opening ? "is-opening" : ""}`}>
       <div className="relative flex h-full w-full max-w-[480px] items-center justify-center">
         <div className="pe-frame">
-          <img src={blueImg.url} alt="Sobre de invitación con rosas azules en bajorrelieve y sello D&G" className="absolute inset-0 h-full w-full object-cover" />
-          <img src={goldImg.url} alt="" aria-hidden="true" className="pe-reveal absolute inset-0 h-full w-full object-cover" />
-          <img src={goldImg.url} alt="" aria-hidden="true" className="pe-golden-light pointer-events-none absolute inset-0 h-full w-full object-cover" />
-          <img src={openedImg.url} alt="" aria-hidden="true" className="pe-opened-photo pointer-events-none absolute inset-0 h-full w-full object-cover" />
+          <img src={media(blueImg)} alt="Sobre de invitación con rosas azules en bajorrelieve y sello D&G" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={media(goldImg)} alt="" aria-hidden="true" className="pe-reveal absolute inset-0 h-full w-full object-cover" />
+          <img src={media(goldImg)} alt="" aria-hidden="true" className="pe-golden-light pointer-events-none absolute inset-0 h-full w-full object-cover" />
+          <img src={media(openedImg)} alt="" aria-hidden="true" className="pe-opened-photo pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <div className="pe-top-flap pointer-events-none absolute inset-0" aria-hidden="true">
-            <img src={goldImg.url} alt="" className="pe-flap-photo absolute inset-0 h-full w-full object-cover" />
+            <img src={media(goldImg)} alt="" className="pe-flap-photo absolute inset-0 h-full w-full object-cover" />
           </div>
-          <img src={openedImg.url} alt="" aria-hidden="true" className="pe-center-cover pointer-events-none absolute inset-0 h-full w-full object-cover" />
-          <img src={goldImg.url} alt="" aria-hidden="true" className="pe-loose-seal pe-flap-seal pointer-events-none absolute inset-0 h-full w-full object-cover" />
+          <img src={media(openedImg)} alt="" aria-hidden="true" className="pe-center-cover pointer-events-none absolute inset-0 h-full w-full object-cover" />
+          <img src={media(goldImg)} alt="" aria-hidden="true" className="pe-loose-seal pe-flap-seal pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <div className="pe-aperture-glow pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="pe-rays-primary pointer-events-none" aria-hidden="true" />
           <div className="pe-rays-fine pointer-events-none" aria-hidden="true" />

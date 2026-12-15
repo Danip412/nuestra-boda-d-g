@@ -21,6 +21,7 @@ import coupleBokehEmbrace from "@/assets/couple_bokeh_embrace.jpg.asset.json";
 import polaroidBlueBg from "@/assets/polaroid_blue_bg.jpg.asset.json";
 import rosesRelief from "@/assets/roses_navy_relief.png.asset.json";
 import dresscodeBn from "@/assets/dresscode_black_beige.png.asset.json";
+import { media } from "@/lib/media";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,11 +40,11 @@ export const Route = createFileRoute("/")({
 });
 
 const galleryPhotos: GalleryPhoto[] = [
-  { src: coupleLawnEmbrace.url, alt: "Gabriela y Daniel abrazados en el césped" },
-  { src: coupleStump.url, alt: "Gabriela sentada en un tocón y Daniel besando su mejilla" },
-  { src: coupleWalk.url, alt: "Gabriela y Daniel caminando de la mano por el campo" },
-  { src: coupleForest.url, alt: "Gabriela y Daniel de espaldas tomados de la mano" },
-  { src: coupleTwilight.url, alt: "Gabriela y Daniel abrazados al caer la tarde" },
+  { src: media(coupleLawnEmbrace), alt: "Gabriela y Daniel abrazados en el césped" },
+  { src: media(coupleStump), alt: "Gabriela sentada en un tocón y Daniel besando su mejilla" },
+  { src: media(coupleWalk), alt: "Gabriela y Daniel caminando de la mano por el campo" },
+  { src: media(coupleForest), alt: "Gabriela y Daniel de espaldas tomados de la mano" },
+  { src: media(coupleTwilight), alt: "Gabriela y Daniel abrazados al caer la tarde" },
 ];
 
 function Ornament() {
@@ -70,7 +71,7 @@ function Index() {
       <main className={`mx-auto max-w-[480px] overflow-hidden bg-background text-center ${opened ? "fade-in-slow" : "h-dvh"}`}>
         <section className="relative h-dvh min-h-[640px]">
           <div className="hero-static" aria-hidden="true">
-            <img src={heroCover.url} alt="Gabriela y Daniel" fetchPriority="high" />
+            <img src={media(heroCover)} alt="Gabriela y Daniel" fetchPriority="high" />
           </div>
           <div className="hero-veil" aria-hidden="true" />
           <div className="relative flex h-full flex-col items-center pt-[22%] text-primary">
@@ -86,8 +87,8 @@ function Index() {
         </section>
 
         <section className="relative px-8 pb-10 pt-24">
-          <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -left-6 -top-4 w-40" />
-          <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -right-6 -top-4 w-40 -scale-x-100" />
+          <img src={media(rosesRelief)} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -left-6 -top-4 w-40" />
+          <img src={media(rosesRelief)} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute -right-6 -top-4 w-40 -scale-x-100" />
           <Reveal>
             <p className="font-script text-4xl text-gold">{wedding.groom} & {wedding.bride}</p>
             <p className="mt-1 italic text-gold">te invitan cordialmente</p>
@@ -119,13 +120,13 @@ function Index() {
         </section>
 
         <section className="photo-set px-8 py-12" aria-label="Fotos de Daniel y Gabriela">
-          <img src={polaroidBlueBg.url} alt="" loading="lazy" aria-hidden="true" className="photo-set-bg" />
+          <img src={media(polaroidBlueBg)} alt="" loading="lazy" aria-hidden="true" className="photo-set-bg" />
           <div className="relative z-10 mx-auto flex max-w-[272px] flex-col items-center gap-8">
             <Reveal className="polaroid-reveal polaroid-from-right">
               <figure className="polaroid-card">
                 <div className="polaroid-photo">
                   <img
-                    src={coupleEmbrace.url}
+                    src={media(coupleEmbrace)}
                     alt="Gabriela apoyando la cabeza en el hombro de Daniel"
                     loading="lazy"
                     width={1280}
@@ -139,7 +140,7 @@ function Index() {
               <figure className="polaroid-card">
                 <div className="polaroid-photo">
                   <img
-                    src={coupleBokehEmbrace.url}
+                    src={media(coupleBokehEmbrace)}
                     alt="Gabriela y Daniel abrazados a punto de besarse"
                     loading="lazy"
                     width={1280}
@@ -188,7 +189,7 @@ function Index() {
               <span className="dresscode-label text-center">Ellos</span>
               <span className="dresscode-label text-center">Ellas</span>
             </div>
-            <img src={dresscodeBn.url} alt="Esmoquin negro y vestido largo beige colgados de perchas" loading="lazy" width={1024} height={1024} className="mt-1 w-full" />
+            <img src={media(dresscodeBn)} alt="Esmoquin negro y vestido largo beige colgados de perchas" loading="lazy" width={1024} height={1024} className="mt-1 w-full" />
           </Reveal>
         </section>
 
@@ -221,8 +222,8 @@ function Index() {
             <Reveal>
               <PhotoCarousel photos={galleryPhotos} />
             </Reveal>
-            <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-[calc(2.5rem-20mm)] left-0 z-10 w-44 -scale-y-100" />
-            <img src={rosesRelief.url} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-[calc(2.5rem-20mm)] right-0 z-10 w-44 -scale-100" />
+            <img src={media(rosesRelief)} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-[calc(2.5rem-20mm)] left-0 z-10 w-44 -scale-y-100" />
+            <img src={media(rosesRelief)} alt="" loading="lazy" width={1254} height={1254} className="pointer-events-none absolute bottom-[calc(2.5rem-20mm)] right-0 z-10 w-44 -scale-100" />
           </div>
         </section>
       </main>
