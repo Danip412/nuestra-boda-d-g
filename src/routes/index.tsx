@@ -32,6 +32,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Acompáñanos a celebrar nuestra boda." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://danip412.github.io/nuestra-boda-d-g/media/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://danip412.github.io/nuestra-boda-d-g/media/og-image.jpg" },
     ],
   }),
   validateSearch: (search: Record<string, unknown>): { i?: string } =>
